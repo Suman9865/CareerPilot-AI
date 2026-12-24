@@ -1,0 +1,1268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CareerPilot AI</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Source+Serif+4:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.cp{--bg:#f5f6f8;--sf:#fff;--sf2:#eff1f5;--bd:#e1e4ea;--tx:#151820;--mu:#566070;--ac:#3451d1;--onac:#fff;--acs:#eceffd;--ok:#1b6e44;--oks:#e5f3ea;--wa:#8a4f00;--was:#fcf0da;--er:#b42318;--ers:#fde9e7;font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.5}
+.cp[data-theme=dark]{--bg:#0e1116;--sf:#151920;--sf2:#1c212a;--bd:#2a303b;--tx:#e7eaf0;--mu:#9ba5b4;--ac:#8fa2ff;--onac:#0e1116;--acs:#1e2648;--ok:#63d297;--oks:#12281c;--wa:#f2b65c;--was:#2d2210;--er:#ff8f85;--ers:#341618}
+.cp h1,.cp h2,.cp h3{font-family:'Space Grotesk',Inter,sans-serif;margin:0;letter-spacing:-.01em;font-weight:600}
+.cp button,.cp input,.cp select,.cp textarea{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--bd);background:var(--sf);color:var(--tx);font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap;box-sizing:border-box}
+.btn:hover{background:var(--sf2)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.cp .bp{background:var(--ac);border-color:var(--ac);color:var(--onac)}.cp .bp:hover{background:var(--ac);filter:brightness(1.1)}
+.bs{min-height:32px;padding:0 10px;font-size:13px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:12px;box-sizing:border-box}
+.in{width:100%;box-sizing:border-box;min-height:40px;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--sf);color:var(--tx)}
+.in:focus,.btn:focus-visible,.nav:focus-visible,.tab:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.lbl{display:block;font-size:12px;font-weight:600;color:var(--mu);margin-bottom:4px}
+.pill{display:inline-block;vertical-align:middle;line-height:20px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;background:var(--sf2);color:var(--tx);white-space:nowrap}
+.tab{border:0;background:none;padding:10px 12px;border-bottom:2px solid transparent;color:var(--mu);font-weight:600;cursor:pointer;min-height:42px;white-space:nowrap}
+.tab[aria-selected=true]{color:var(--tx);border-bottom-color:var(--ac)}
+.nav{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:8px 10px;border-radius:8px;color:var(--mu);font-weight:500;cursor:pointer;text-align:left;min-height:40px;box-sizing:border-box}
+.nav:hover{background:var(--sf2);color:var(--tx)}.nav[aria-current=page]{background:var(--acs);color:var(--ac);font-weight:600}
+.spin{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+.sec{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+@media (max-width:760px){.cp-side{max-width:none!important;flex-basis:100%!important;border-right:0!important;border-bottom:1px solid var(--bd)}.cp-nav{flex-direction:row!important;overflow-x:auto;flex-wrap:nowrap!important}.cp-nav .nav{width:auto;white-space:nowrap}.cp-hide-m{display:none!important}}
+</style>
+</helmet>
+<div class="cp" data-theme="{{theme}}" style="min-height:100vh;background:var(--bg);color:var(--tx);display:flex;flex-wrap:wrap;align-items:stretch">
+
+<aside class="cp-side" style="flex:1 1 236px;max-width:248px;box-sizing:border-box;background:var(--sf);border-right:1px solid var(--bd);padding:18px 12px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;gap:10px;padding:2px 6px">
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" style="fill:var(--ac)"></rect><path d="M9 21l7-11 7 11M12.5 17h7" style="stroke:var(--onac)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<div><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;line-height:1.1">CareerPilot AI</div><div style="font-size:12px;color:var(--mu)">Job application assistant</div></div>
+</div>
+<button type="button" class="nav" onClick="{{goApprovals}}" aria-current="{{apprCur}}" style="border:1px solid var(--bd)">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg>
+<span style="flex:1">Approval Center</span><span class="pill" style="background:var(--was);color:var(--wa)">{{pendingCount}}</span>
+</button>
+<nav aria-label="Main" class="cp-nav" style="display:flex;flex-direction:column;gap:2px">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="11">
+<button type="button" class="nav" onClick="{{n.go}}" aria-current="{{n.cur}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="{{n.icon}}"></path></svg>{{n.label}}</button>
+</sc-for>
+</nav>
+<div class="cp-hide-m" style="margin-top:auto;display:flex;flex-direction:column;gap:10px">
+<div style="background:var(--sf2);border-radius:10px;padding:12px;font-size:12px;color:var(--mu)"><b style="color:var(--tx)">Prototype mode.</b> AI agents, LaTeX compilation, OCR and integrations are simulated in your browser. Nothing is sent anywhere.</div>
+<div style="display:flex;align-items:center;gap:10px;padding:4px 6px"><span style="width:32px;height:32px;border-radius:50%;background:var(--acs);color:var(--ac);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:13px">AR</span><div style="min-width:0"><div style="font-weight:600;font-size:13px">Ananya Rao</div><div style="font-size:12px;color:var(--mu)">{{settings.email}}</div></div></div>
+</div>
+</aside>
+
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<header style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 24px;border-bottom:1px solid var(--bd);background:var(--sf)">
+<div style="flex:1 1 260px;min-width:0"><h1 style="font-size:20px">{{pageTitle}}</h1><div style="font-size:13px;color:var(--mu)">{{pageSub}}</div></div>
+<button type="button" class="btn" onClick="{{toggleTheme}}" aria-label="{{themeLabel}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"></path></svg>{{themeShort}}</button>
+<button type="button" class="btn" onClick="{{goApprovals}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"></path></svg><span>{{pendingCount}} pending</span></button>
+<button type="button" class="btn bp" onClick="{{goCreate}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New application</button>
+</header>
+
+<div style="padding:22px 24px 48px;max-width:1260px;width:100%;box-sizing:border-box;margin:0 auto;display:flex;flex-direction:column;gap:18px">
+
+<sc-if value="{{vDash}}" hint-placeholder-val="{{true}}">
+<div style="display:flex;flex-direction:column;gap:18px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(168px,100%),1fr));gap:12px">
+<sc-for list="{{stats}}" as="s" hint-placeholder-count="6">
+<div class="card" style="padding:16px 18px"><div style="font-size:12px;font-weight:600;color:var(--mu)">{{s.label}}</div><div style="font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;line-height:1.2;margin-top:6px">{{s.value}}</div><div style="font-size:12px;color:var(--mu);margin-top:2px">{{s.sub}}</div></div>
+</sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:16px">
+<section class="card" style="flex:2 1 460px;min-width:0;padding:20px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><h2 style="font-size:17px">Application status distribution</h2><span style="font-size:12px;color:var(--mu)">{{totalApps}} applications</span></div>
+<div role="img" aria-label="{{distLabel}}" style="display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--sf2);gap:2px"><sc-for list="{{distBar}}" as="d" hint-placeholder-count="6"><div style="width:{{d.pct}}%;background:{{d.col}}"></div></sc-for></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(176px,100%),1fr));gap:8px 18px"><sc-for list="{{dist}}" as="d" hint-placeholder-count="10"><div style="display:flex;align-items:center;gap:8px;font-size:13px;color:{{d.fg}}"><span style="width:10px;height:10px;border-radius:3px;background:{{d.col}};flex:none"></span><span style="flex:1">{{d.label}}</span><b>{{d.count}}</b></div></sc-for></div>
+</section>
+<section class="card" style="flex:1 1 260px;padding:20px;display:flex;flex-direction:column;gap:8px">
+<h2 style="font-size:17px;margin-bottom:4px">Quick actions</h2>
+<sc-for list="{{quick}}" as="q" hint-placeholder-count="5"><button type="button" class="{{q.cls}}" onClick="{{q.go}}" style="justify-content:flex-start;width:100%"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{q.icon}}"></path></svg>{{q.label}}</button></sc-for>
+</section>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+<section class="card" style="flex:2 1 520px;min-width:0;padding:20px;display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px"><h2 style="font-size:17px">Recent applications</h2><button type="button" class="btn bs" onClick="{{goApps}}">View all</button></div>
+<div style="overflow-x:auto"><div style="min-width:600px">
+<div style="display:grid;grid-template-columns:minmax(200px,2fr) 170px 70px 64px 70px 64px;gap:10px;font-size:12px;font-weight:600;color:var(--mu);padding:6px 0"><span>Company &amp; role</span><span>Status</span><span>Match</span><span>Resume</span><span>Updated</span><span></span></div>
+<sc-for list="{{recent}}" as="a" hint-placeholder-count="5">
+<div style="display:grid;grid-template-columns:minmax(200px,2fr) 170px 70px 64px 70px 64px;gap:10px;align-items:center;border-top:1px solid var(--bd);padding:10px 0;font-size:13px"><div style="min-width:0"><div style="font-weight:600">{{a.company}}</div><div style="color:var(--mu);font-size:12px">{{a.title}}</div></div><span><span class="pill"><span style="display:inline-block;vertical-align:middle;width:8px;height:8px;border-radius:50%;background:{{a.scol}};margin:-2px 6px 0 0"></span>{{a.status}}</span></span><span>{{a.score}}</span><span>{{a.ver}}</span><span style="color:var(--mu)">{{a.updated}}</span><button type="button" class="btn bs" onClick="{{a.open}}">Open</button></div>
+</sc-for>
+</div></div>
+</section>
+<div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:17px">Upcoming reminders</h2><button type="button" class="btn bs" onClick="{{goReminders}}">All</button></div>
+<sc-for list="{{upRem}}" as="r" hint-placeholder-count="3">
+<div style="display:flex;gap:12px;align-items:center"><div style="width:46px;flex:none;text-align:center;border:1px solid var(--bd);border-radius:8px;padding:4px 0"><div style="font-size:11px;color:var(--mu);font-weight:600">{{r.mon}}</div><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;line-height:1.1">{{r.day}}</div></div><div style="min-width:0;flex:1"><div style="font-weight:600;font-size:13px">{{r.title}}</div><div style="font-size:12px;color:var(--mu)">{{r.company}} · {{r.time}} {{r.tzs}} · {{r.recur}}</div></div><span class="pill" style="background:{{r.sbg}};color:{{r.sfg}}">{{r.status}}</span></div>
+</sc-for>
+</section>
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:17px">Waiting for your approval</h2><button type="button" class="btn bs" onClick="{{goApprovals}}">Review</button></div>
+<sc-for list="{{pendPrev}}" as="p" hint-placeholder-count="3">
+<div style="display:flex;gap:10px;align-items:flex-start;border-top:1px solid var(--bd);padding-top:10px"><span class="pill" style="background:{{p.sbg}};color:{{p.sfg}}">{{p.kindLbl}}</span><div style="min-width:0"><div style="font-weight:600;font-size:13px">{{p.title}}</div><div style="font-size:12px;color:var(--mu)">{{p.company}}</div></div></div>
+</sc-for>
+<sc-if value="{{noPending}}"><div style="font-size:13px;color:var(--mu)">Nothing waiting. Every external action will appear here before it runs.</div></sc-if>
+</section>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{vApps}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+<label style="flex:1 1 240px"><span class="lbl">Search</span><input class="in" type="search" placeholder="Company or role" value="{{appQuery}}" onChange="{{setAppQuery}}"></label>
+<label style="flex:0 1 220px"><span class="lbl">Status</span><select class="in" value="{{appFilter}}" onChange="{{setAppFilter}}"><option value="All">All statuses</option><option>Not Started</option><option>Resume Generated</option><option>Pending Review</option><option>Ready to Apply</option><option>Applied</option><option>Follow-up Required</option><option>Interview Scheduled</option><option>Rejected</option><option>Selected</option><option>On Hold</option></select></label>
+<button type="button" class="btn bp" onClick="{{goCreate}}">Create application</button>
+</div>
+<div class="card" style="padding:6px 18px 10px;overflow-x:auto"><div style="min-width:860px">
+<div style="display:grid;grid-template-columns:minmax(210px,2fr) 150px 170px 64px 90px 130px minmax(150px,1.3fr) 64px;gap:10px;font-size:12px;font-weight:600;color:var(--mu);padding:10px 0"><span>Company &amp; role</span><span>Location</span><span>Status</span><span>Match</span><span>Resume</span><span>Email</span><span>Next reminder</span><span></span></div>
+<sc-for list="{{appRows}}" as="a" hint-placeholder-count="8">
+<div style="display:grid;grid-template-columns:minmax(210px,2fr) 150px 170px 64px 90px 130px minmax(150px,1.3fr) 64px;gap:10px;align-items:center;border-top:1px solid var(--bd);padding:11px 0;font-size:13px"><div style="min-width:0"><div style="font-weight:600">{{a.company}}</div><div style="color:var(--mu);font-size:12px">{{a.title}} · {{a.cat}}</div></div><span style="color:var(--mu)">{{a.loc}}</span><span><span class="pill"><span style="display:inline-block;vertical-align:middle;width:8px;height:8px;border-radius:50%;background:{{a.scol}};margin:-2px 6px 0 0"></span>{{a.status}}</span></span><span style="font-weight:600">{{a.score}}</span><span>{{a.ver}}<span style="display:block;font-size:11px;color:var(--mu)">{{a.verSub}}</span></span><span style="font-size:12px">{{a.email}}</span><span style="font-size:12px;color:var(--mu)">{{a.next}}</span><button type="button" class="btn bs" onClick="{{a.open}}">Open</button></div>
+</sc-for>
+<sc-if value="{{noApps}}"><div style="padding:36px 0;text-align:center;color:var(--mu)"><div style="font-weight:600;color:var(--tx);margin-bottom:4px">No applications match these filters</div>Try another status or clear the search.<div style="margin-top:12px"><button type="button" class="btn" onClick="{{clearAppFilters}}">Clear filters</button></div></div></sc-if>
+</div></div>
+<div style="font-size:12px;color:var(--mu)">Match is CareerPilot's estimate of how your verified profile covers the JD. It is not an ATS score and does not predict screening outcomes.</div>
+</div>
+</sc-if>
+
+<sc-if value="{{vCreate}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;flex-direction:column;gap:16px">
+<ol aria-label="Steps" style="list-style:none;margin:0;padding:0;display:flex;gap:8px;flex-wrap:wrap">
+<sc-for list="{{crSteps}}" as="st" hint-placeholder-count="4"><li style="flex:1 1 190px"><button type="button" onClick="{{st.go}}" disabled="{{st.locked}}" aria-current="{{st.cur}}" style="width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;border:1px solid {{st.bd}};background:{{st.bg}};color:var(--tx);cursor:pointer;text-align:left;min-height:54px"><span style="width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;background:{{st.dotBg}};color:{{st.dotFg}};flex:none">{{st.mark}}</span><span><span style="display:block;font-weight:600;font-size:13px">{{st.label}}</span><span style="display:block;font-size:12px;color:var(--mu)">{{st.sub}}</span></span></button></li></sc-for>
+</ol>
+
+<sc-if value="{{cr1}}">
+<section class="card" style="padding:22px;display:flex;flex-direction:column;gap:16px">
+<div><h2 style="font-size:18px">Step 1 · Your resume</h2><p style="margin:4px 0 0;color:var(--mu)">Upload the resume to tailor. Its structure and LaTeX template are preserved by default. Or build from your Master Career Profile instead.</p></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:10px">
+<sc-for list="{{resOpts}}" as="o" hint-placeholder-count="5"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="text-align:left;padding:14px;border-radius:10px;border:1.5px solid {{o.bd}};background:{{o.bg}};color:var(--tx);cursor:pointer;display:flex;flex-direction:column;gap:4px;min-height:92px"><b style="font-size:14px">{{o.label}}</b><span style="font-size:12px;color:var(--mu)">{{o.sub}}</span></button></sc-for>
+</div>
+<sc-if value="{{cr.needsFile}}"><div style="display:flex;flex-direction:column;gap:8px;max-width:560px"><label><span class="lbl">{{cr.fileLbl}}</span><input class="in" type="file" accept="{{cr.accept}}" onChange="{{crFile}}"></label><span style="font-size:12px;color:var(--mu)">Your file stays in this browser. Parsing is simulated in the prototype; the real pipeline extracts text with a PDF/LaTeX parser and maps it to your profile.</span></div></sc-if>
+<sc-if value="{{cr.parsing}}"><div style="display:flex;gap:10px;align-items:center;color:var(--mu)"><svg class="spin" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path></svg>Resume Analysis Agent is reading {{cr.fileName}}…</div></sc-if>
+<sc-if value="{{cr.parsed}}"><div style="background:var(--oks);color:var(--ok);border-radius:10px;padding:12px 14px;font-size:13px"><b>{{cr.parsedTitle}}</b><div style="color:var(--tx);margin-top:2px">{{cr.parsedSub}}</div></div></sc-if>
+<div style="display:flex;justify-content:flex-end"><button type="button" class="btn bp" disabled="{{cr.cantNext1}}" onClick="{{crNext}}">Continue to job descriptions</button></div>
+</section>
+</sc-if>
+
+<sc-if value="{{cr2}}">
+<section class="card" style="padding:22px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start"><div><h2 style="font-size:18px">Step 2 · Job descriptions</h2><p style="margin:4px 0 0;color:var(--mu)">Paste text or upload a screenshot. Each JD becomes its own independent application workspace.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" onClick="{{crSamples}}">Load 2 sample JDs</button><button type="button" class="btn" onClick="{{crAddJd}}">+ Add another JD</button></div></div>
+<sc-for list="{{crJds}}" as="j" hint-placeholder-count="1">
+<div style="border:1px solid var(--bd);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--bg)">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>Job description {{j.num}}</b><button type="button" class="btn bs" onClick="{{j.remove}}" disabled="{{j.only}}">Remove</button></div>
+<sc-if value="{{j.skipped}}"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--mu)">Skipped as a duplicate of an existing application. <button type="button" class="btn bs" onClick="{{j.unskip}}">Undo</button></div></sc-if>
+<sc-if value="{{j.active}}">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px">
+<label><span class="lbl">Company *</span><input class="in" value="{{j.company}}" onChange="{{j.setCompany}}" placeholder="e.g. Tessel Robotics"></label>
+<label><span class="lbl">Job title *</span><input class="in" value="{{j.title}}" onChange="{{j.setTitle}}" placeholder="e.g. Applied AI Engineer"></label>
+<label><span class="lbl">Application URL</span><input class="in" type="url" value="{{j.url}}" onChange="{{j.setUrl}}" placeholder="https://"></label>
+<label><span class="lbl">Recruiter name (optional)</span><input class="in" value="{{j.rname}}" onChange="{{j.setRname}}"></label>
+<label><span class="lbl">Recruiter email (optional)</span><input class="in" type="email" value="{{j.remail}}" onChange="{{j.setRemail}}"></label>
+</div>
+<div role="group" aria-label="JD input type" style="display:flex;gap:6px"><button type="button" class="btn bs" aria-pressed="{{j.isText}}" onClick="{{j.modeText}}" style="{{j.textBtn}}">Paste text</button><button type="button" class="btn bs" aria-pressed="{{j.isImg}}" onClick="{{j.modeImg}}" style="{{j.imgBtn}}">Upload image</button></div>
+<sc-if value="{{j.isImg}}"><div style="display:flex;flex-direction:column;gap:6px"><label><span class="lbl">Screenshot or photo of the JD (PNG, JPG)</span><input class="in" type="file" accept="image/*" onChange="{{j.onImg}}"></label><sc-if value="{{j.ocrDone}}"><span style="font-size:12px;color:var(--wa)">Text extraction (OCR) is simulated here: sample text was inserted from {{j.img}}. Review and correct it below before analysis.</span></sc-if></div></sc-if>
+<label><span class="lbl">Job description text *</span><textarea class="in" rows="7" value="{{j.text}}" onChange="{{j.setText}}" placeholder="Paste the full job description…" style="resize:vertical;font-size:13px"></textarea></label>
+<sc-if value="{{j.hasDup}}"><div role="alert" style="background:var(--was);color:var(--tx);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;font-size:13px"><b style="color:var(--wa)">Possible duplicate</b><span>{{j.dupTxt}}</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn bs" onClick="{{j.openDup}}">Open existing</button><button type="button" class="btn bs" onClick="{{j.skip}}">Skip this JD</button><button type="button" class="btn bs" onClick="{{j.dupOk}}">It's a different opening — continue</button></div></div></sc-if>
+</sc-if>
+</div>
+</sc-for>
+<sc-if value="{{cr.hasErr}}"><div role="alert" style="color:var(--er);font-size:13px;font-weight:600">{{cr.err}}</div></sc-if>
+<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><button type="button" class="btn" onClick="{{crBack}}">Back</button><button type="button" class="btn bp" onClick="{{crAnalyze}}">{{cr.analyzeLbl}}</button></div>
+</section>
+</sc-if>
+
+<sc-if value="{{cr3}}">
+<section class="card" style="padding:22px;display:flex;flex-direction:column;gap:16px">
+<div><h2 style="font-size:18px">Step 3 · Analysis</h2><p style="margin:4px 0 0;color:var(--mu)">Job Description Analysis Agent compares each JD with your Master Career Profile. Only verified evidence counts.</p></div>
+<sc-if value="{{crBusy}}"><div style="display:flex;flex-direction:column;gap:8px;padding:6px 0"><sc-for list="{{bzSteps}}" as="st"><div style="display:flex;gap:10px;align-items:center;font-size:13px;color:{{st.col}}"><sc-if value="{{st.run}}"><svg class="spin" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path></svg></sc-if><sc-if value="{{st.done}}"><span aria-hidden="true" style="width:15px;text-align:center">✓</span></sc-if><sc-if value="{{st.todo}}"><span aria-hidden="true" style="width:15px;text-align:center">○</span></sc-if>{{st.t}}</div></sc-for></div></sc-if>
+<sc-if value="{{cr.showResults}}">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px">
+<sc-for list="{{crResults}}" as="r" hint-placeholder-count="2">
+<div style="border:1px solid var(--bd);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;gap:10px"><div><b>{{r.company}}</b><div style="font-size:13px;color:var(--mu)">{{r.title}} · {{r.loc}}</div></div><div style="text-align:right"><div style="font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;line-height:1">{{r.score}}%</div><div style="font-size:11px;color:var(--mu)">profile match</div></div></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill" style="background:var(--oks);color:var(--ok)">{{r.v}} verified</span><span class="pill" style="background:var(--was);color:var(--wa)">{{r.p}} partial</span><span class="pill" style="background:var(--ers);color:var(--er)">{{r.m}} missing</span></div>
+<div style="font-size:13px"><b>Experience:</b> {{r.exp}}</div>
+<div style="font-size:13px"><b>Gaps:</b> {{r.gaps}}</div>
+<div style="font-size:12px;color:var(--mu)">{{r.strategy}}</div>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><button type="button" class="btn" onClick="{{crBack}}">Back</button><button type="button" class="btn bp" onClick="{{crNext}}">Choose generation mode</button></div>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{cr4}}">
+<section class="card" style="padding:22px;display:flex;flex-direction:column;gap:16px">
+<div><h2 style="font-size:18px">Step 4 · Generate tailored resumes</h2><p style="margin:4px 0 0;color:var(--mu)">One resume per job, each in its own workspace. Nothing is invented: content comes only from your resume and Master Profile.</p></div>
+<sc-if value="{{cr.notCreated}}">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:10px">
+<sc-for list="{{modeOpts}}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.sel}}" disabled="{{o.off}}" style="text-align:left;padding:16px;border-radius:10px;border:1.5px solid {{o.bd}};background:{{o.bg}};color:var(--tx);cursor:pointer;display:flex;flex-direction:column;gap:4px"><b>{{o.label}}</b><span style="font-size:13px;color:var(--mu)">{{o.sub}}</span></button></sc-for>
+</div>
+<label style="max-width:360px"><span class="lbl">Template</span><select class="in" value="{{cr.tpl}}" onChange="{{crTpl}}"><option value="orig">Keep original LaTeX template (default)</option><option value="classic">ATS Classic (single column, sans)</option><option value="compact">ATS Compact (fits more on one page)</option></select></label>
+<div style="font-size:13px;color:var(--mu)">Will create {{cr.count}} workspace(s): {{cr.names}}. Recruiter emails stay optional — you decide per application later.</div>
+<sc-if value="{{crBusy}}"><div style="display:flex;flex-direction:column;gap:8px"><sc-for list="{{bzSteps}}" as="st"><div style="display:flex;gap:10px;align-items:center;font-size:13px;color:{{st.col}}"><sc-if value="{{st.run}}"><svg class="spin" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path></svg></sc-if><sc-if value="{{st.done}}"><span aria-hidden="true" style="width:15px;text-align:center">✓</span></sc-if><sc-if value="{{st.todo}}"><span aria-hidden="true" style="width:15px;text-align:center">○</span></sc-if>{{st.t}}</div></sc-for></div></sc-if>
+<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><button type="button" class="btn" onClick="{{crBack}}">Back</button><button type="button" class="btn bp" onClick="{{crGenerate}}" disabled="{{crBusy}}"><span>Generate {{cr.count}} resume(s)</span></button></div>
+</sc-if>
+<sc-if value="{{cr.isCreated}}">
+<div style="background:var(--oks);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px"><b style="color:var(--ok)">Done — {{cr.count}} workspace(s) created, compiled and validated.</b>
+<sc-for list="{{crCreated}}" as="c"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--sf);border-radius:10px;padding:10px 12px"><div><b>{{c.company}}</b> · {{c.title}}<div style="font-size:12px;color:var(--mu)">{{c.sub}}</div></div><button type="button" class="btn bs bp" onClick="{{c.open}}">Open workspace</button></div></sc-for>
+</div>
+<div><button type="button" class="btn" onClick="{{crReset}}">Start another application</button></div>
+</sc-if>
+</section>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{vWs}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;flex-direction:column;gap:14px">
+<div class="card" style="padding:18px 20px;display:flex;flex-wrap:wrap;gap:16px;align-items:center">
+<div style="flex:1 1 320px;min-width:0">
+<button type="button" class="btn bs" onClick="{{goApps}}" style="margin-bottom:10px">← All applications</button>
+<h2 style="font-size:22px">{{ws.title}}</h2>
+<div style="color:var(--mu);font-size:13px;margin-top:2px;display:flex;gap:6px;flex-wrap:wrap"><span>{{ws.company}}</span><span>·</span><span>{{ws.loc}}</span><span>·</span><span>added {{ws.added}}</span><span>·</span><a href="{{ws.url}}" target="_blank" rel="noopener noreferrer" style="color:var(--ac)">Application link</a></div>
+</div>
+<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+<div><div style="font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;line-height:1">{{ws.score}}%</div><div style="font-size:11px;color:var(--mu);max-width:150px">profile match · estimate, not an ATS score</div></div>
+<label><span class="lbl">Status</span><select class="in" style="width:auto" value="{{ws.status}}" onChange="{{setStatus}}"><option>Not Started</option><option>Resume Generated</option><option>Pending Review</option><option>Ready to Apply</option><option>Applied</option><option>Follow-up Required</option><option>Interview Scheduled</option><option>Rejected</option><option>Selected</option><option>On Hold</option></select></label>
+</div>
+</div>
+<div role="tablist" aria-label="Application workspace" style="display:flex;gap:2px;border-bottom:1px solid var(--bd);overflow-x:auto">
+<sc-for list="{{wsTabs}}" as="t" hint-placeholder-count="7"><button type="button" role="tab" class="tab" aria-selected="{{t.sel}}" onClick="{{t.go}}">{{t.label}}</button></sc-for>
+</div>
+
+<sc-if value="{{wt.analysis}}">
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+<div style="flex:2 1 480px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<section class="card" style="padding:20px">
+<h3 style="font-size:16px">Skill matching report</h3>
+<p style="margin:4px 0 12px;color:var(--mu);font-size:13px">{{an.sumTxt}}</p>
+<div class="sec" style="margin:6px 0">Required</div>
+<sc-for list="{{an.req}}" as="r" hint-placeholder-count="6"><div style="display:grid;grid-template-columns:minmax(120px,1fr) 92px minmax(150px,2fr);gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--bd);font-size:13px"><b style="font-weight:600">{{r.name}}</b><span><span class="pill" style="background:{{r.bg}};color:{{r.fg}}">{{r.stl}}</span></span><span style="color:var(--mu)">{{r.ev}}</span></div></sc-for>
+<sc-if value="{{an.hasPref}}"><div class="sec" style="margin:14px 0 6px">Preferred</div>
+<sc-for list="{{an.pref}}" as="r"><div style="display:grid;grid-template-columns:minmax(120px,1fr) 92px minmax(150px,2fr);gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--bd);font-size:13px"><b style="font-weight:600">{{r.name}}</b><span><span class="pill" style="background:{{r.bg}};color:{{r.fg}}">{{r.stl}}</span></span><span style="color:var(--mu)">{{r.ev}}</span></div></sc-for></sc-if>
+</section>
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:12px">
+<h3 style="font-size:16px">Recommended resume strategy</h3>
+<p style="margin:0;font-size:14px">{{an.strategy}}</p>
+<div><div class="sec" style="margin-bottom:6px">Missing or unverified requirements</div><div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{an.gaps}}" as="g"><span class="pill" style="background:{{g.bg}};color:{{g.fg}}">{{g.name}} · {{g.stl}}</span></sc-for><sc-if value="{{an.noGaps}}"><span style="font-size:13px;color:var(--mu)">None — every requirement is verified in your profile.</span></sc-if></div></div>
+<div style="font-size:12px;color:var(--mu)">Missing skills are never added to the resume. To use one, add real evidence to your Master Career Profile first.</div>
+</section>
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:12px">
+<h3 style="font-size:16px">Responsibilities &amp; ATS keywords</h3>
+<ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:13px"><sc-for list="{{an.resp}}" as="x"><li>{{x.t}}</li></sc-for></ul>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{an.kw}}" as="k"><span class="pill" style="background:{{k.bg}};color:{{k.fg}}">{{k.name}}</span></sc-for></div>
+</section>
+<details class="card" style="padding:14px 20px"><summary style="cursor:pointer;font-weight:600">Original job description</summary><div style="white-space:pre-wrap;font-size:13px;color:var(--mu);margin-top:10px">{{ws.jd}}</div></details>
+</div>
+<div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px">
+<h3 style="font-size:16px">Overall compatibility</h3>
+<div style="display:flex;align-items:baseline;gap:8px"><span style="font-family:'Space Grotesk',sans-serif;font-size:40px;font-weight:700;line-height:1">{{an.score}}%</span><span style="font-size:13px;color:var(--mu)">{{an.band}}</span></div>
+<div style="height:8px;border-radius:4px;background:var(--sf2);overflow:hidden"><div style="height:100%;width:{{an.score}}%;background:var(--ac)"></div></div>
+<sc-for list="{{an.parts}}" as="p"><div style="display:flex;justify-content:space-between;font-size:13px;border-top:1px solid var(--bd);padding-top:8px"><span style="color:var(--mu)">{{p.k}}</span><b>{{p.v}}</b></div></sc-for>
+<div style="font-size:12px;color:var(--mu)">An estimate of how well your verified profile covers this JD. Not an ATS score — real screening systems differ.</div>
+</section>
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px">
+<h3 style="font-size:16px">Experience matching</h3>
+<sc-for list="{{an.expRows}}" as="e"><div style="display:flex;justify-content:space-between;gap:8px;font-size:13px;border-top:1px solid var(--bd);padding-top:8px"><span>{{e.k}}</span><b style="color:{{e.fg}}">{{e.v}}</b></div></sc-for>
+</section>
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h3 style="font-size:16px">Company &amp; recruiter</h3><span class="pill">Simulated lookup</span></div>
+<div style="font-size:13px">{{ws.overview}}</div>
+<sc-for list="{{ws.recRows}}" as="r"><div style="display:flex;justify-content:space-between;gap:10px;font-size:13px;border-top:1px solid var(--bd);padding-top:8px"><span style="color:var(--mu)">{{r.k}}</span><span style="text-align:right;color:{{r.fg}}">{{r.v}}</span></div></sc-for>
+<div style="font-size:12px;color:var(--mu)">Recruiter Research Agent only shows details you provided or that appear on public pages. Contact details are never guessed.</div>
+</section>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{wt.resume}}">
+<sc-if value="{{ws.noTailored}}">
+<section class="card" style="padding:36px 24px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center">
+<h3 style="font-size:18px">No tailored resume yet</h3>
+<p style="margin:0;color:var(--mu);max-width:520px">Your original resume (v1) is stored and will never be overwritten. Generate a version tailored to {{ws.title}} at {{ws.company}}.</p>
+<sc-if value="{{wsBusy}}"><div style="display:flex;flex-direction:column;gap:8px;text-align:left"><sc-for list="{{bzSteps}}" as="st"><div style="display:flex;gap:10px;align-items:center;font-size:13px;color:{{st.col}}"><sc-if value="{{st.run}}"><svg class="spin" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path></svg></sc-if><sc-if value="{{st.done}}"><span aria-hidden="true" style="width:15px;text-align:center">✓</span></sc-if><sc-if value="{{st.todo}}"><span aria-hidden="true" style="width:15px;text-align:center">○</span></sc-if>{{st.t}}</div></sc-for></div></sc-if>
+<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button type="button" class="btn bp" onClick="{{genA}}" disabled="{{wsBusy}}">Tailor existing resume (Mode A)</button><button type="button" class="btn" onClick="{{genB}}" disabled="{{wsBusy}}">Build from Master Profile (Mode B)</button></div>
+</section>
+</sc-if>
+<sc-if value="{{ws.hasTailored}}">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+<div role="tablist" aria-label="Resume view" style="display:flex;gap:4px;background:var(--sf2);padding:4px;border-radius:10px;overflow-x:auto"><sc-for list="{{rvTabs}}" as="t"><button type="button" role="tab" aria-selected="{{t.sel}}" onClick="{{t.go}}" style="border:0;border-radius:7px;padding:6px 12px;min-height:34px;font-weight:600;font-size:13px;cursor:pointer;background:{{t.bg}};color:{{t.fg}};white-space:nowrap">{{t.label}}</button></sc-for></div>
+<label style="display:flex;align-items:center;gap:6px;font-size:13px"><span style="color:var(--mu);font-weight:600">Template</span><select class="in" style="width:auto;min-height:36px" value="{{ws.tpl}}" onChange="{{setTpl}}"><option value="orig">Original (preserved)</option><option value="classic">ATS Classic</option><option value="compact">ATS Compact</option></select></label>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-left:auto"><button type="button" class="btn bs" onClick="{{dlPdf}}">Download PDF</button><button type="button" class="btn bs" onClick="{{dlTex}}">Download .tex</button><button type="button" class="btn bs" onClick="{{pushOverleaf}}">Push to Overleaf</button></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+<div style="flex:3 1 520px;min-width:0;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px"><span class="pill" style="background:var(--acs);color:var(--ac)">v{{res.n}} · current</span><span style="color:var(--mu)">{{res.label}}</span><span class="pill" style="background:{{res.pgBg}};color:{{res.pgFg}}">{{res.pagesTxt}}</span><span class="pill" style="background:{{res.valBg}};color:{{res.valFg}}">{{res.valTxt}}</span><span class="pill">ATS keywords {{res.kwPct}}%</span></div>
+
+<sc-if value="{{rv.preview}}">
+<div style="background:var(--sf2);border-radius:12px;padding:18px;overflow-x:auto">
+<article aria-label="Resume preview" style="background:#fff;color:#1b1b1b;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.14),0 10px 30px rgba(0,0,0,.08);padding:38px 42px;font-family:{{res.font}};font-size:{{res.fs}};line-height:1.42;max-width:720px;min-width:520px;margin:0 auto;box-sizing:border-box">
+<div style="text-align:{{res.align}}"><div style="font-size:23px;font-weight:700;letter-spacing:.01em">Ananya Rao</div><div style="font-size:11.5px;color:#444;margin-top:2px">Bengaluru, India · ananya.rao@example.com · +91 90000 00000 · github.com/ananya-rao-demo</div></div>
+<div style="{{res.sumHl}}"><div style="font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid #222;margin:14px 0 6px;padding-bottom:2px">Summary</div><div>{{res.summary}}</div></div>
+<div style="{{res.skHl}}"><div style="font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid #222;margin:14px 0 6px;padding-bottom:2px">Technical Skills</div><sc-for list="{{res.skills}}" as="s"><div><b>{{s.k}}:</b> {{s.v}}</div></sc-for></div>
+<div style="{{res.expHl}}"><div style="font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid #222;margin:14px 0 6px;padding-bottom:2px">Experience</div>
+<sc-for list="{{res.exp}}" as="j"><div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;gap:10px"><span><b>{{j.r}}</b>, {{j.o}}</span><span style="white-space:nowrap">{{j.d}}</span></div><ul style="margin:3px 0 0;padding-left:18px"><sc-for list="{{j.b}}" as="b"><li>{{b.t}}</li></sc-for></ul></div></sc-for></div>
+<div style="{{res.prjHl}}"><div style="font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid #222;margin:14px 0 6px;padding-bottom:2px">Projects</div><ul style="margin:0;padding-left:18px"><sc-for list="{{res.projects}}" as="p"><li><b>{{p.n}}</b> <i>({{p.t}})</i>: {{p.b}}</li></sc-for></ul></div>
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid #222;margin:14px 0 6px;padding-bottom:2px">Education</div><div>B.Tech, Computer Science &amp; Engineering — VIT Vellore, 2017–2021 · CGPA 8.6</div>
+<div style="font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid #222;margin:14px 0 6px;padding-bottom:2px">Certifications</div><div>AWS Certified Cloud Practitioner (2022) · LangChain for LLM Application Development, DeepLearning.AI (2024)</div>
+</article>
+<sc-if value="{{res.hasHl}}"><div style="text-align:center;font-size:12px;color:var(--mu);margin-top:10px">Highlighted sections changed in v{{res.n}}. Everything else is untouched.</div></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{rv.latex}}">
+<div class="card" style="padding:0;overflow:hidden"><div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--bd);font-size:13px"><b>main.tex · v{{res.n}}</b><span style="color:var(--mu)">{{res.tplLbl}}</span></div><pre style="margin:0;padding:16px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.55;overflow:auto;max-height:620px;white-space:pre;background:var(--sf2)">{{res.tex}}</pre></div>
+</sc-if>
+
+<sc-if value="{{rv.compare}}">
+<section class="card" style="padding:18px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;gap:18px;flex-wrap:wrap">
+<div><div class="lbl">From</div><div style="display:flex;gap:4px;flex-wrap:wrap"><sc-for list="{{cmp.aOpts}}" as="o"><button type="button" class="btn bs" aria-pressed="{{o.sel}}" onClick="{{o.pick}}" style="{{o.st}}">{{o.lbl}}</button></sc-for></div></div>
+<div><div class="lbl">To</div><div style="display:flex;gap:4px;flex-wrap:wrap"><sc-for list="{{cmp.bOpts}}" as="o"><button type="button" class="btn bs" aria-pressed="{{o.sel}}" onClick="{{o.pick}}" style="{{o.st}}">{{o.lbl}}</button></sc-for></div></div>
+</div>
+<div style="font-size:13px;color:var(--mu)">{{cmp.summary}}</div>
+<sc-for list="{{cmp.rows}}" as="d"><div style="border:1px solid var(--bd);border-radius:10px;overflow:hidden"><div style="padding:8px 12px;background:var(--sf2);font-weight:600;font-size:13px">{{d.name}}</div><div style="padding:8px 0;font-size:13px"><sc-for list="{{d.lines}}" as="l"><div style="display:flex;gap:8px;padding:2px 12px;background:{{l.bg}}"><span style="width:12px;flex:none;color:{{l.mc}};font-weight:700">{{l.mark}}</span><span style="text-decoration:{{l.deco}};color:{{l.fg}}">{{l.t}}</span></div></sc-for></div></div></sc-for>
+<sc-if value="{{cmp.canRestore}}"><div><button type="button" class="btn" onClick="{{cmp.restore}}"><span>Restore {{cmp.aLbl}} as a new version</span></button></div></sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{rv.validation}}">
+<section class="card" style="padding:18px;display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:6px"><div><h3 style="font-size:16px">Resume Validation Agent · v{{res.n}}</h3><div style="font-size:13px;color:var(--mu)">{{res.valTxt}} · checked before every version is shown</div></div><button type="button" class="btn bs" onClick="{{revalidate}}" disabled="{{wsBusy}}">Re-run checks</button></div>
+<sc-if value="{{wsBusy}}"><div style="display:flex;flex-direction:column;gap:6px;padding:4px 0 8px"><sc-for list="{{bzSteps}}" as="st"><div style="display:flex;gap:10px;align-items:center;font-size:13px;color:{{st.col}}"><sc-if value="{{st.run}}"><svg class="spin" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path></svg></sc-if><sc-if value="{{st.done}}"><span aria-hidden="true" style="width:15px;text-align:center">✓</span></sc-if><sc-if value="{{st.todo}}"><span aria-hidden="true" style="width:15px;text-align:center">○</span></sc-if>{{st.t}}</div></sc-for></div></sc-if>
+<sc-for list="{{valRows}}" as="v"><div style="display:flex;gap:12px;align-items:flex-start;border-top:1px solid var(--bd);padding:9px 0"><span aria-hidden="true" style="width:22px;height:22px;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;background:{{v.bg}};color:{{v.fg}}">{{v.ic}}</span><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:13px">{{v.name}}</div><div style="font-size:12px;color:var(--mu)">{{v.detail}}</div></div><span class="pill" style="background:{{v.bg}};color:{{v.fg}}">{{v.lbl}}</span></div></sc-for>
+<sc-if value="{{res.recovered}}"><div style="margin-top:8px;background:var(--was);border-radius:10px;padding:12px 14px;font-size:13px"><b style="color:var(--wa)">Recovery log</b><div style="font-family:'JetBrains Mono',monospace;font-size:12px;margin-top:4px;white-space:pre-wrap">! Undefined control sequence \faGithub (line 14)
+→ Added \usepackage{fontawesome5}; recompiled in 2.1s
+✓ PDF generated · original template unchanged</div></div></sc-if>
+<sc-if value="{{res.twoPages}}"><div style="margin-top:8px;font-size:13px">Fix the page-count warning: ask the editor to <button type="button" class="btn bs" onClick="{{askOnePage}}">Make my resume one page</button></div></sc-if>
+</section>
+</sc-if>
+</div>
+
+<div style="flex:2 1 330px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<section class="card" style="display:flex;flex-direction:column;overflow:hidden">
+<div style="padding:14px 16px;border-bottom:1px solid var(--bd)"><h3 style="font-size:15px">Resume editor</h3><div style="font-size:12px;color:var(--mu)">Changes only the section you name, using your Master Profile. Each edit recompiles, validates and saves a new version.</div></div>
+<div style="padding:14px 16px;display:flex;flex-direction:column;gap:10px;max-height:420px;overflow-y:auto">
+<sc-for list="{{chat}}" as="m"><div style="display:flex;justify-content:{{m.just}}"><div style="max-width:88%;padding:9px 12px;border-radius:12px;background:{{m.bg}};color:{{m.fg}};font-size:13px;border:1px solid {{m.bd}}">{{m.t}}<sc-if value="{{m.hasSteps}}"><div style="margin-top:8px;display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--mu)"><sc-for list="{{m.steps}}" as="x"><div>✓ {{x.t}}</div></sc-for></div></sc-if></div></div></sc-for>
+<sc-if value="{{chatBusy}}"><div style="display:flex;flex-direction:column;gap:6px;background:var(--sf2);border-radius:12px;padding:10px 12px"><sc-for list="{{bzSteps}}" as="st"><div style="display:flex;gap:8px;align-items:center;font-size:12.5px;color:{{st.col}}"><sc-if value="{{st.run}}"><svg class="spin" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path></svg></sc-if><sc-if value="{{st.done}}"><span aria-hidden="true" style="width:14px;text-align:center">✓</span></sc-if><sc-if value="{{st.todo}}"><span aria-hidden="true" style="width:14px;text-align:center">○</span></sc-if>{{st.t}}</div></sc-for></div></sc-if>
+</div>
+<div style="padding:12px 16px;border-top:1px solid var(--bd);display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{chips}}" as="c"><button type="button" onClick="{{c.go}}" disabled="{{chatLocked}}" style="border:1px solid var(--bd);background:var(--sf);color:var(--tx);border-radius:999px;padding:5px 10px;font-size:12px;cursor:pointer;min-height:30px">{{c.t}}</button></sc-for></div>
+<form onSubmit="{{chatSubmit}}" style="display:flex;gap:8px"><label style="flex:1"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Ask for a change</span><input class="in" value="{{chatInput}}" onChange="{{setChatInput}}" placeholder="e.g. Rewrite my professional summary"></label><button type="submit" class="btn bp" disabled="{{chatLocked}}">Send</button></form>
+</div>
+</section>
+<section class="card" style="padding:16px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="font-size:15px">Versions</h3><span style="font-size:12px;color:var(--mu)">never overwritten</span></div>
+<sc-for list="{{versions}}" as="v"><div style="display:flex;gap:10px;align-items:center;border-top:1px solid var(--bd);padding-top:8px"><span class="pill" style="background:{{v.bg}};color:{{v.fg}}">v{{v.n}}</span><div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{v.lbl}}</div><div style="font-size:12px;color:var(--mu)">{{v.date}} · {{v.by}} · {{v.pages}}</div></div><sc-if value="{{v.notCur}}"><div style="display:flex;gap:4px"><button type="button" class="btn bs" onClick="{{v.compare}}">Compare</button><button type="button" class="btn bs" onClick="{{v.restore}}">Restore</button></div></sc-if><sc-if value="{{v.isCur}}"><span style="font-size:12px;color:var(--ac);font-weight:600">Current</span></sc-if></div></sc-for>
+</section>
+</div>
+</div>
+</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{wt.email}}">
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+<section class="card" style="flex:2 1 480px;min-width:0;padding:20px;display:flex;flex-direction:column;gap:14px">
+<sc-if value="{{em.undecided}}"><div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start"><h3 style="font-size:17px">Do you need a recruiter email for this application?</h3><p style="margin:0;color:var(--mu)">Email drafts are optional. Many applications only need the form; choose what fits this one.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn bp" onClick="{{emYes}}">Yes, draft an email</button><button type="button" class="btn" onClick="{{emNo}}">No email needed</button></div></div></sc-if>
+<sc-if value="{{em.declined}}"><div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start"><h3 style="font-size:17px">No email for this application</h3><p style="margin:0;color:var(--mu)">You chose to apply without a recruiter email. Nothing will be drafted or sent.</p><button type="button" class="btn" onClick="{{emReset}}">Change my mind</button></div></sc-if>
+<sc-if value="{{em.wanted}}">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="font-size:17px">Email Draft Agent</h3><span class="pill" style="background:{{em.sbg}};color:{{em.sfg}}">{{em.status}}</span></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px">
+<label><span class="lbl">Recruiter name</span><input class="in" value="{{em.rname}}" onChange="{{emRname}}" disabled="{{em.locked}}"></label>
+<label><span class="lbl">Recipient email *</span><input class="in" type="email" value="{{em.remail}}" onChange="{{emRemail}}" disabled="{{em.locked}}"></label>
+<label><span class="lbl">Company</span><input class="in" value="{{ws.company}}" disabled="{{true}}"></label>
+<label><span class="lbl">Job title</span><input class="in" value="{{ws.title}}" disabled="{{true}}"></label>
+<label><span class="lbl">Email type</span><select class="in" value="{{em.type}}" onChange="{{emType}}" disabled="{{em.locked}}"><option>Recruiter</option><option>HR</option><option>Referral</option><option>General application</option></select></label>
+</div>
+<sc-if value="{{em.noDraft}}"><div><button type="button" class="btn bp" onClick="{{emGen}}">Generate short draft</button></div></sc-if>
+<sc-if value="{{em.hasDraft}}">
+<label><span class="lbl">Subject</span><input class="in" value="{{em.subject}}" onChange="{{emSubj}}" disabled="{{em.locked}}"></label>
+<label><span class="lbl">Message ({{em.words}} words)</span><textarea class="in" rows="11" value="{{em.body}}" onChange="{{emBody}}" disabled="{{em.locked}}" style="resize:vertical;line-height:1.55"></textarea></label>
+<sc-if value="{{em.hasErr}}"><div role="alert" style="color:var(--er);font-size:13px;font-weight:600">{{em.err}}</div></sc-if>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<sc-if value="{{em.canSubmit}}"><button type="button" class="btn bp" onClick="{{emSubmit}}">Send to Approval Center</button><button type="button" class="btn" onClick="{{emGen}}">Regenerate</button></sc-if>
+<sc-if value="{{em.awaiting}}"><button type="button" class="btn bp" onClick="{{goApprovals}}">Review in Approval Center</button><button type="button" class="btn" onClick="{{emWithdraw}}">Withdraw &amp; edit</button></sc-if>
+<sc-if value="{{em.sent}}"><span style="font-size:13px;color:var(--ok);font-weight:600">Sent {{em.sentOn}} after your approval.</span></sc-if>
+<button type="button" class="btn" onClick="{{emNo}}">I don't need an email</button>
+</div>
+</sc-if>
+</sc-if>
+</section>
+<aside class="card" style="flex:1 1 280px;padding:20px;display:flex;flex-direction:column;gap:10px;font-size:13px">
+<h3 style="font-size:15px">How sending works</h3>
+<div>1. You review and edit the draft here.</div><div>2. It waits in the Approval Center until you approve it.</div><div>3. Only then is it sent — never automatically.</div>
+<div style="border-top:1px solid var(--bd);padding-top:10px"><span class="pill">Future capability</span><div style="margin-top:6px;color:var(--mu)">Gmail integration would create the draft in your Gmail via the Gmail API (OAuth). Until it's connected, approving marks the email as sent here and you send it yourself.</div></div>
+</aside>
+</div>
+</sc-if>
+
+<sc-if value="{{wt.apply}}">
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+<section class="card" style="flex:2 1 480px;min-width:0;padding:20px;display:flex;flex-direction:column;gap:14px">
+<h3 style="font-size:17px">Application form assistance</h3>
+<label><span class="lbl">Application form URL</span><input class="in" type="url" value="{{ws.url}}" onChange="{{setUrl}}"></label>
+<div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><b>Required information checklist</b><span style="color:var(--mu)">{{ap.done}} of {{ap.total}} ready</span></div><div style="height:8px;border-radius:4px;background:var(--sf2);overflow:hidden"><div style="height:100%;width:{{ap.pct}}%;background:var(--ok)"></div></div></div>
+<div style="display:flex;flex-direction:column"><sc-for list="{{ap.items}}" as="c"><label style="display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--bd);font-size:13px;cursor:pointer;min-height:28px"><input type="checkbox" checked="{{c.done}}" onChange="{{c.toggle}}" style="width:18px;height:18px;accent-color:var(--ac)">{{c.t}}</label></sc-for></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn bp" onClick="{{openForm}}">Open application form</button><button type="button" class="btn" onClick="{{newRemForApp}}">Remind me to finish it</button></div>
+</section>
+<aside class="card" style="flex:1 1 280px;padding:20px;display:flex;flex-direction:column;gap:10px;font-size:13px">
+<h3 style="font-size:15px">Resume to attach</h3>
+<div style="display:flex;gap:10px;align-items:center;background:var(--sf2);border-radius:10px;padding:10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h9l5 5v13H6zM15 3v5h5"></path></svg><div><b>{{ap.file}}</b><div style="color:var(--mu);font-size:12px">{{ap.fileSub}}</div></div></div>
+<div style="border-top:1px solid var(--bd);padding-top:10px"><span class="pill">Future capability</span><div style="margin-top:6px;color:var(--mu)">Browser-based autofill could fill these fields for you. It will never submit a form — you always press submit yourself.</div></div>
+</aside>
+</div>
+</sc-if>
+
+<sc-if value="{{wt.reminders}}">
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="font-size:17px">Reminders for this application</h3><button type="button" class="btn bp" onClick="{{newRemForApp}}">New reminder</button></div>
+<sc-for list="{{wsRem}}" as="r"><div style="display:flex;gap:12px;align-items:center;border-top:1px solid var(--bd);padding-top:10px;flex-wrap:wrap"><div style="flex:1;min-width:200px"><div style="font-weight:600;font-size:13px">{{r.title}}</div><div style="font-size:12px;color:var(--mu)">{{r.when}} · {{r.recur}} · to {{r.email}}</div></div><span class="pill" style="background:{{r.sbg}};color:{{r.sfg}}">{{r.status}}</span></div></sc-for>
+<sc-if value="{{wsRemEmpty}}"><div style="padding:20px 0;color:var(--mu);font-size:13px">No reminders yet. Add one to follow up, finish the form or prepare for an interview.</div></sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{wt.interview}}">
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><div><h3 style="font-size:17px">Interview preparation</h3><div style="font-size:13px;color:var(--mu)">Grounded in this JD and resume v{{res.n}}.</div></div></div>
+<sc-if value="{{iqW.notGen}}"><div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start"><sc-if value="{{iqBusy}}"><div style="display:flex;flex-direction:column;gap:6px"><sc-for list="{{bzSteps}}" as="st"><div style="display:flex;gap:10px;align-items:center;font-size:13px;color:{{st.col}}"><sc-if value="{{st.run}}"><svg class="spin" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path></svg></sc-if><sc-if value="{{st.done}}"><span aria-hidden="true">✓</span></sc-if><sc-if value="{{st.todo}}"><span aria-hidden="true">○</span></sc-if>{{st.t}}</div></sc-for></div></sc-if><button type="button" class="btn bp" onClick="{{iqW.gen}}" disabled="{{iqBusy}}">Generate interview questions</button></div></sc-if>
+<sc-if value="{{iqW.isGen}}">
+<div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{iqW.cats}}" as="c"><button type="button" class="btn bs" aria-pressed="{{c.sel}}" onClick="{{c.pick}}" style="{{c.st}}">{{c.label}}</button></sc-for></div>
+<sc-for list="{{iqW.qs}}" as="q"><div style="border-top:1px solid var(--bd);padding-top:10px;display:flex;gap:12px"><span class="pill" style="align-self:flex-start">{{q.cat}}</span><div><div style="font-size:14px;font-weight:500">{{q.q}}</div><div style="font-size:12px;color:var(--mu);margin-top:2px">Based on: {{q.basis}}</div></div></div></sc-for>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{wt.history}}">
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:4px">
+<h3 style="font-size:17px;margin-bottom:8px">Modification history</h3>
+<sc-for list="{{wsHist}}" as="h"><div style="display:flex;gap:12px;font-size:13px;border-top:1px solid var(--bd);padding:9px 0"><span style="width:8px;height:8px;border-radius:50%;background:var(--ac);margin-top:6px;flex:none"></span><span>{{h.t}}</span></div></sc-for>
+</section>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{vProfile}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;flex-direction:column;gap:16px">
+<div style="background:var(--acs);color:var(--tx);border-radius:12px;padding:14px 16px;font-size:13px"><b style="color:var(--ac)">Source of truth.</b> Resume generation selects from this profile only. CareerPilot never invents experience, skills, metrics or qualifications — if it isn't here, it can't appear on a resume.</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:16px;align-items:start">
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:8px"><h3 style="font-size:16px">Personal information</h3>
+<div style="display:grid;grid-template-columns:120px 1fr;gap:6px 12px;font-size:13px"><span style="color:var(--mu)">Name</span><span>Ananya Rao</span><span style="color:var(--mu)">Location</span><span>Bengaluru, India</span><span style="color:var(--mu)">Email</span><span>ananya.rao@example.com</span><span style="color:var(--mu)">Phone</span><span>+91 90000 00000</span><span style="color:var(--mu)">Links</span><span>github.com/ananya-rao-demo · linkedin.com/in/ananya-rao-demo</span><span style="color:var(--mu)">Experience</span><span>5 years 5 months (Aug 2021 – present)</span></div></section>
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:8px"><h3 style="font-size:16px">Education</h3><div style="font-size:13px"><b>B.Tech, Computer Science &amp; Engineering</b><div style="color:var(--mu)">VIT Vellore · 2017–2021 · CGPA 8.6</div><div style="margin-top:4px">Final-year project: LoRA fine-tuning of a small transformer for intent classification (course project).</div></div></section>
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px;grid-column:1 / -1"><h3 style="font-size:16px">Employment history</h3>
+<div style="font-size:13px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>ML Engineer · Fintrack Labs, Bengaluru</b><span style="color:var(--mu)">Jul 2023 – Present</span></div><ul style="margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:3px"><li>Built a LangGraph multi-agent workflow with human-in-the-loop checkpoints for invoice reconciliation (FastAPI + Celery); cut manual review time by 38%.</li><li>Designed a RAG pipeline over 120k policy documents with pgvector and hybrid search.</li><li>Added Pydantic-validated structured outputs and Redis caching; p95 latency 4.1s → 1.6s.</li><li>Set up an LLM evaluation harness (RAGAS + custom rubrics) run on every release.</li><li>Winner, internal GenAI hackathon (2024).</li></ul></div>
+<div style="font-size:13px;border-top:1px solid var(--bd);padding-top:10px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>Software Engineer · Datanest Solutions, Pune</b><span style="color:var(--mu)">Aug 2021 – Jun 2023</span></div><ul style="margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:3px"><li>Built Airflow ETL pipelines in Python processing 2M records a day.</li><li>Developed REST APIs with Django and PostgreSQL for 3 client products.</li><li>Built a React admin dashboard for internal support teams.</li></ul></div></section>
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px"><h3 style="font-size:16px">Technical skills</h3>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{profSkills}}" as="k"><span class="pill" style="background:{{k.bg}};color:{{k.fg}}">{{k.name}}</span></sc-for></div>
+<sc-if value="{{hasExtra}}"><div><div class="lbl">Added by you</div><div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{extraChips}}" as="k"><button type="button" class="pill" onClick="{{k.remove}}" aria-label="{{k.aria}}" style="border:1px solid var(--bd);cursor:pointer;background:var(--acs);color:var(--ac)">{{k.name}} ×</button></sc-for></div></div></sc-if>
+<form onSubmit="{{addSkill}}" style="display:flex;gap:8px"><label style="flex:1"><span class="lbl">Add a skill you genuinely have</span><input class="in" value="{{profSkill}}" onChange="{{setProfSkill}}" placeholder="e.g. Kubernetes"></label><button type="submit" class="btn" style="align-self:flex-end">Add</button></form>
+<div style="font-size:12px;color:var(--mu)">Adding a skill here makes it verified evidence for JD matching. Only add what you can back up in an interview.</div></section>
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:8px"><h3 style="font-size:16px">Projects</h3>
+<div style="font-size:13px"><b>DocPilot</b> — agentic research assistant · LangGraph, Tavily API, Streamlit</div>
+<div style="font-size:13px"><b>MedQuery</b> — RAG over 3,200 clinical guideline PDFs · LlamaIndex, Qdrant, FastAPI · RAGAS faithfulness 0.91</div>
+<div style="font-size:13px"><b>SplitEasy</b> — expense-sharing Android app · Kotlin, Firebase · 1,000+ installs</div>
+<div style="font-size:13px"><b>ResumeParse</b> — PDF resume parser · spaCy, Python</div></section>
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:8px"><h3 style="font-size:16px">Achievements &amp; certifications</h3>
+<div style="font-size:13px">Winner, Fintrack internal GenAI hackathon (2024)</div><div style="font-size:13px">Talk: “LangGraph patterns in production”, Bangalore Python meetup (2025)</div><div style="font-size:13px">AWS Certified Cloud Practitioner (2022)</div><div style="font-size:13px">LangChain for LLM Application Development — DeepLearning.AI (2024)</div></section>
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:8px"><h3 style="font-size:16px">Tools &amp; technologies</h3><div style="font-size:13px">Git, GitHub Actions, Docker, VS Code, Jupyter, Postman, LangSmith, Streamlit, pytest</div></section>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{vLib}}" hint-placeholder-val="{{false}}">
+<div class="card" style="padding:6px 18px 10px;overflow-x:auto"><div style="min-width:760px">
+<div style="display:grid;grid-template-columns:minmax(220px,1.6fr) minmax(160px,1fr) minmax(200px,1.6fr) 80px 80px 64px;gap:10px;font-size:12px;font-weight:600;color:var(--mu);padding:10px 0"><span>File</span><span>Application</span><span>Version</span><span>Created</span><span>Pages</span><span></span></div>
+<sc-for list="{{libRows}}" as="r" hint-placeholder-count="8"><div style="display:grid;grid-template-columns:minmax(220px,1.6fr) minmax(160px,1fr) minmax(200px,1.6fr) 80px 80px 64px;gap:10px;align-items:center;border-top:1px solid var(--bd);padding:10px 0;font-size:13px"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;overflow-wrap:anywhere">{{r.file}}</span><span>{{r.company}}</span><span style="display:flex;gap:6px;align-items:center;min-width:0"><span class="pill" style="background:{{r.bg}};color:{{r.fg}}">v{{r.n}}</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mu)">{{r.label}}</span></span><span style="color:var(--mu)">{{r.date}}</span><span>{{r.pages}}</span><button type="button" class="btn bs" onClick="{{r.open}}">Open</button></div></sc-for>
+</div></div>
+</sc-if>
+
+<sc-if value="{{vEmails}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="font-size:13px;color:var(--mu)">Email is optional for every application. Drafts are sent only after you approve them in the Approval Center.</div>
+<div class="card" style="padding:6px 18px 10px;overflow-x:auto"><div style="min-width:720px">
+<div style="display:grid;grid-template-columns:minmax(200px,1.3fr) 150px minmax(220px,2fr) 150px 64px;gap:10px;font-size:12px;font-weight:600;color:var(--mu);padding:10px 0"><span>Application</span><span>Status</span><span>Subject</span><span>Recipient</span><span></span></div>
+<sc-for list="{{emRows}}" as="e" hint-placeholder-count="8"><div style="display:grid;grid-template-columns:minmax(200px,1.3fr) 150px minmax(220px,2fr) 150px 64px;gap:10px;align-items:center;border-top:1px solid var(--bd);padding:10px 0;font-size:13px"><div><b>{{e.company}}</b><div style="font-size:12px;color:var(--mu)">{{e.title}}</div></div><span><span class="pill" style="background:{{e.sbg}};color:{{e.sfg}}">{{e.state}}</span></span><span style="color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{e.subject}}</span><span style="font-size:12px;overflow-wrap:anywhere">{{e.to}}</span><button type="button" class="btn bs" onClick="{{e.open}}">Open</button></div></sc-for>
+</div></div>
+</div>
+</sc-if>
+
+<sc-if value="{{vRem}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+<div style="flex:3 1 440px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h2 style="font-size:17px">Upcoming</h2><span style="font-size:12px;color:var(--mu)">Times shown in {{settings.tz}}</span></div>
+<sc-for list="{{remUp}}" as="r" hint-placeholder-count="5"><div style="display:flex;gap:12px;align-items:center;border-top:1px solid var(--bd);padding-top:10px;flex-wrap:wrap"><div style="width:48px;flex:none;text-align:center;border:1px solid var(--bd);border-radius:8px;padding:4px 0"><div style="font-size:11px;color:var(--mu);font-weight:600">{{r.mon}}</div><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;line-height:1.1">{{r.day}}</div></div><div style="flex:1;min-width:180px"><div style="font-weight:600;font-size:13px">{{r.title}}</div><div style="font-size:12px;color:var(--mu)">{{r.company}} · {{r.kind}} · {{r.time}} {{r.tzs}} ({{r.utc}}) · {{r.recur}}</div></div><span class="pill" style="background:{{r.sbg}};color:{{r.sfg}}">{{r.status}}</span><sc-if value="{{r.canDone}}"><button type="button" class="btn bs" onClick="{{r.done}}">Mark done</button></sc-if></div></sc-for>
+<sc-if value="{{remEmpty}}"><div style="color:var(--mu);font-size:13px;padding:12px 0">No upcoming reminders. Schedule one on the right.</div></sc-if>
+</section>
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:8px">
+<h2 style="font-size:17px">Completed</h2>
+<sc-for list="{{remPast}}" as="r"><div style="display:flex;gap:10px;font-size:13px;color:var(--mu);border-top:1px solid var(--bd);padding-top:8px"><span>✓</span><span style="flex:1">{{r.title}} · {{r.company}}</span><span>{{r.date}}</span></div></sc-for>
+</section>
+</div>
+<div style="flex:2 1 340px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:12px">
+<h2 style="font-size:17px">Schedule a reminder</h2>
+<div><span class="lbl">Application</span><div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{rfApps}}" as="o"><button type="button" class="btn bs" aria-pressed="{{o.sel}}" onClick="{{o.pick}}" style="{{o.st}}">{{o.lbl}}</button></sc-for></div></div>
+<label><span class="lbl">Reminder type</span><select class="in" value="{{rf.kind}}" onChange="{{rfKind}}"><option>Send recruiter email</option><option>Complete application form</option><option>Follow up with recruiter</option><option>Check application status</option><option>Prepare for interview</option></select></label>
+<label><span class="lbl">Reminder title *</span><input class="in" value="{{rf.title}}" onChange="{{rfTitle}}" placeholder="{{rf.ph}}"></label>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><label><span class="lbl">Date *</span><input class="in" type="date" value="{{rf.date}}" onChange="{{rfDate}}"></label><label><span class="lbl">Time *</span><input class="in" type="time" value="{{rf.time}}" onChange="{{rfTime}}"></label></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><label><span class="lbl">Timezone</span><select class="in" value="{{rf.tz}}" onChange="{{rfTz}}"><option>Asia/Kolkata</option><option>UTC</option><option>Asia/Singapore</option><option>Europe/London</option><option>America/New_York</option><option>America/Los_Angeles</option></select></label><label><span class="lbl">Repeat</span><select class="in" value="{{rf.recur}}" onChange="{{rfRecur}}"><option>None</option><option>Daily</option><option>Every 3 days</option><option>Weekly</option></select></label></div>
+<label><span class="lbl">Notify this personal email *</span><input class="in" type="email" value="{{rf.email}}" onChange="{{rfEmail}}"></label>
+<div style="display:flex;flex-direction:column;gap:6px;font-size:13px"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" checked="{{rf.incResume}}" onChange="{{rfIncResume}}" style="width:18px;height:18px;accent-color:var(--ac)">Include resume reference</label><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" checked="{{rf.incEmail}}" onChange="{{rfIncEmail}}" style="width:18px;height:18px;accent-color:var(--ac)">Include email draft and recruiter address</label></div>
+<sc-if value="{{rfHasErr}}"><div role="alert" style="color:var(--er);font-size:13px;font-weight:600">{{rfErr}}</div></sc-if>
+<button type="button" class="btn bp" onClick="{{rfSubmit}}">Send to Approval Center</button>
+</section>
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="font-size:15px">Notification preview</h3><span class="pill">Simulated email</span></div>
+<div style="border:1px solid var(--bd);border-radius:10px;padding:14px;font-size:13px;display:flex;flex-direction:column;gap:6px;background:var(--bg)">
+<div style="font-size:12px;color:var(--mu)">To: {{pv.to}} · {{pv.when}}</div>
+<div style="font-weight:700">{{pv.subject}}</div>
+<sc-for list="{{pv.lines}}" as="l"><div style="display:grid;grid-template-columns:96px 1fr;gap:8px"><span style="color:var(--mu)">{{l.k}}</span><span style="overflow-wrap:anywhere">{{l.v}}</span></div></sc-for>
+</div>
+</section>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{vInt}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;flex-direction:column;gap:14px">
+<div><span class="lbl">Application</span><div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{iqApps}}" as="o"><button type="button" class="btn bs" aria-pressed="{{o.sel}}" onClick="{{o.pick}}" style="{{o.st}}">{{o.lbl}}</button></sc-for></div></div>
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:12px">
+<div><h3 style="font-size:17px">{{iqP.head}}</h3><div style="font-size:13px;color:var(--mu)">{{iqP.sub}}</div></div>
+<sc-if value="{{iqP.notGen}}"><div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start"><sc-if value="{{iqBusy}}"><div style="display:flex;flex-direction:column;gap:6px"><sc-for list="{{bzSteps}}" as="st"><div style="display:flex;gap:10px;align-items:center;font-size:13px;color:{{st.col}}"><sc-if value="{{st.run}}"><svg class="spin" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path></svg></sc-if><sc-if value="{{st.done}}"><span aria-hidden="true">✓</span></sc-if><sc-if value="{{st.todo}}"><span aria-hidden="true">○</span></sc-if>{{st.t}}</div></sc-for></div></sc-if><button type="button" class="btn bp" onClick="{{iqP.gen}}" disabled="{{iqBusy}}">Generate interview questions</button></div></sc-if>
+<sc-if value="{{iqP.isGen}}">
+<div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{iqP.cats}}" as="c"><button type="button" class="btn bs" aria-pressed="{{c.sel}}" onClick="{{c.pick}}" style="{{c.st}}">{{c.label}}</button></sc-for></div>
+<sc-for list="{{iqP.qs}}" as="q"><div style="border-top:1px solid var(--bd);padding-top:10px;display:flex;gap:12px"><span class="pill" style="align-self:flex-start">{{q.cat}}</span><div><div style="font-size:14px;font-weight:500">{{q.q}}</div><div style="font-size:12px;color:var(--mu);margin-top:2px">Based on: {{q.basis}}</div></div></div></sc-for>
+</sc-if>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{vAna}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;flex-direction:column;gap:16px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(168px,100%),1fr));gap:12px">
+<sc-for list="{{anaStats}}" as="s" hint-placeholder-count="6"><div class="card" style="padding:16px 18px"><div style="font-size:12px;font-weight:600;color:var(--mu)">{{s.label}}</div><div style="font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;line-height:1.2;margin-top:6px">{{s.value}}</div><div style="font-size:12px;color:var(--mu)">{{s.sub}}</div></div></sc-for>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:16px;align-items:start">
+<sc-for list="{{anaCharts}}" as="c" hint-placeholder-count="3">
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px"><h3 style="font-size:16px">{{c.title}}</h3>
+<sc-for list="{{c.bars}}" as="b"><div style="display:grid;grid-template-columns:minmax(120px,150px) 1fr 28px;gap:10px;align-items:center;font-size:13px"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{b.label}}</span><div style="height:12px;background:var(--sf2);border-radius:6px;overflow:hidden"><div style="height:100%;width:{{b.w}}%;background:{{b.col}};border-radius:6px"></div></div><b style="text-align:right">{{b.v}}</b></div></sc-for>
+<div style="font-size:12px;color:var(--mu)">{{c.note}}</div>
+</section>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{vIntg}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;flex-direction:column;gap:16px">
+<section class="card" style="padding:22px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><div><h2 style="font-size:18px">Overleaf</h2><div style="font-size:13px;color:var(--mu)">Optional sync of generated LaTeX into an Overleaf project</div></div><span class="pill" style="background:{{ov.sbg}};color:{{ov.sfg}}">{{ov.status}}</span></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:10px">
+<sc-for list="{{ov.steps}}" as="s"><div style="border:1px solid var(--bd);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:4px;background:{{s.bg}}"><span style="font-size:12px;font-weight:700;color:{{s.fg}}">{{s.n}} · {{s.state}}</span><b style="font-size:13px">{{s.t}}</b><span style="font-size:12px;color:var(--mu)">{{s.d}}</span></div></sc-for>
+</div>
+<sc-if value="{{ov.notConnected}}"><form onSubmit="{{ovConnect}}" style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end"><label style="flex:1 1 280px"><span class="lbl">Overleaf Git authentication token</span><input class="in" type="password" value="{{ov.token}}" onChange="{{ovToken}}" placeholder="Paste the token from Overleaf account settings" autocomplete="off"></label><button type="submit" class="btn bp">Connect (simulated)</button></form></sc-if>
+<sc-if value="{{ov.connected}}"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end"><label style="flex:1 1 260px"><span class="lbl">Overleaf project</span><select class="in" value="{{ov.project}}" onChange="{{ovProject}}"><option>Ananya Resume 2026</option><option>Resume — tailored versions</option><option>Ananya CV (academic)</option></select></label><button type="button" class="btn bp" onClick="{{ovPush}}"><span>Push {{ov.appLbl}} to Overleaf</span></button><button type="button" class="btn" onClick="{{ovDisconnect}}">Disconnect</button></div></sc-if>
+<div style="background:var(--was);border-radius:10px;padding:12px 14px;font-size:13px;display:flex;flex-direction:column;gap:4px"><b style="color:var(--wa)">Integration limitations</b>
+<div>Overleaf does not offer an unrestricted public API. The supported route is its Git integration, a premium Overleaf feature that uses a Git authentication token.</div>
+<div>A push updates source files only. Overleaf compiles in its own editor; Git does not return a compiled PDF, so previews and validation come from CareerPilot's backend compiler.</div>
+<div>Custom fonts or packages missing on the backend may make the two PDFs differ slightly. Every push needs your approval.</div></div>
+</section>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px;align-items:start">
+<sc-for list="{{intgCards}}" as="c" hint-placeholder-count="5"><section class="card" style="padding:20px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h3 style="font-size:16px">{{c.name}}</h3><span class="pill" style="background:{{c.sbg}};color:{{c.sfg}}">{{c.status}}</span></div><div style="font-size:13px">{{c.what}}</div><div style="font-size:12px;color:var(--mu)"><b>Needs:</b> {{c.needs}}</div><div style="font-size:12px;color:var(--mu)"><b>Limits:</b> {{c.limits}}</div></section></sc-for>
+</div>
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:8px"><h3 style="font-size:16px">Planned architecture</h3><div style="font-size:13px;color:var(--mu)">FastAPI + Pydantic APIs · LangGraph orchestrator with human-approval interrupts · PostgreSQL · Redis + Celery for compile, OCR and reminder jobs · TeX Live (latexmk) in a sandboxed worker · Gmail API · Overleaf Git.</div><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">Resume Analysis</span><span class="pill">JD Analysis</span><span class="pill">Resume Generation</span><span class="pill">Resume Validation</span><span class="pill">Email Draft</span><span class="pill">Reminder</span><span class="pill">Interview Prep</span><span class="pill">Recruiter Research</span></div><div style="font-size:12px;color:var(--mu)">Agents decide; deterministic services handle files, compilation, scheduling and the database. No agent can run an external action without an approved item from the Approval Center.</div></section>
+</div>
+</sc-if>
+
+<sc-if value="{{vSet}}" hint-placeholder-val="{{false}}">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:16px;align-items:start">
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:12px"><h3 style="font-size:16px">Notifications</h3>
+<label><span class="lbl">Personal notification email</span><input class="in" type="email" value="{{settings.email}}" onChange="{{setEmail}}"></label>
+<label><span class="lbl">Default timezone</span><select class="in" value="{{settings.tz}}" onChange="{{setTz}}"><option>Asia/Kolkata</option><option>UTC</option><option>Asia/Singapore</option><option>Europe/London</option><option>America/New_York</option><option>America/Los_Angeles</option></select></label>
+<label style="display:flex;gap:8px;align-items:center;font-size:13px"><input type="checkbox" checked="{{settings.digest}}" onChange="{{setDigest}}" style="width:18px;height:18px;accent-color:var(--ac)">Daily digest of pending approvals at 9:00</label></section>
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:12px"><h3 style="font-size:16px">Resume defaults</h3>
+<label><span class="lbl">Default template</span><select class="in" value="{{settings.tpl}}" onChange="{{setDefTpl}}"><option value="orig">Keep original LaTeX template</option><option value="classic">ATS Classic</option><option value="compact">ATS Compact</option></select></label>
+<label style="display:flex;gap:8px;align-items:center;font-size:13px"><input type="checkbox" checked="{{true}}" disabled="{{true}}" style="width:18px;height:18px">Require approval for every external action (always on)</label>
+<label style="display:flex;gap:8px;align-items:center;font-size:13px"><input type="checkbox" checked="{{true}}" disabled="{{true}}" style="width:18px;height:18px">Block content not found in Master Profile (always on)</label></section>
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:12px"><h3 style="font-size:16px">Appearance</h3><div style="display:flex;gap:8px"><button type="button" class="btn" aria-pressed="{{isLight}}" onClick="{{setLight}}" style="{{lightSt}}">Light</button><button type="button" class="btn" aria-pressed="{{isDark}}" onClick="{{setDark}}" style="{{darkSt}}">Dark</button></div></section>
+<section class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px"><h3 style="font-size:16px">Privacy &amp; data</h3><div style="font-size:13px;color:var(--mu)">Resumes, JDs and drafts are personal data. The planned backend encrypts them at rest, keeps integration tokens in a secrets store, and lets you export or delete everything.</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" onClick="{{exportData}}">Export my data</button><button type="button" class="btn" onClick="{{deleteData}}" style="color:var(--er)">Delete all data</button></div></section>
+</div>
+</sc-if>
+
+<sc-if value="{{vAppr}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;flex-direction:column;gap:14px">
+<div role="tablist" aria-label="Approvals" style="display:flex;gap:2px;border-bottom:1px solid var(--bd)"><sc-for list="{{apprTabs}}" as="t"><button type="button" role="tab" class="tab" aria-selected="{{t.sel}}" onClick="{{t.go}}">{{t.label}}</button></sc-for></div>
+<sc-if value="{{apprShowList}}">
+<sc-for list="{{apprRows}}" as="p" hint-placeholder-count="5">
+<section class="card" style="padding:16px 18px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap">
+<span style="width:38px;height:38px;border-radius:10px;background:var(--acs);color:var(--ac);display:inline-flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{p.icon}}"></path></svg></span>
+<div style="flex:1;min-width:200px"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b style="font-size:14px">{{p.title}}</b><span class="pill" style="background:{{p.sbg}};color:{{p.sfg}}">{{p.stl}}</span></div><div style="font-size:13px;color:var(--mu)">{{p.company}} · {{p.jtitle}} · {{p.kindLbl}} · {{p.created}}</div><div style="font-size:13px;margin-top:4px">{{p.summary}}</div></div>
+</div>
+<sc-if value="{{p.isFailed}}"><div role="alert" style="background:var(--ers);color:var(--er);border-radius:8px;padding:8px 12px;font-size:13px;font-weight:600">{{p.err}}</div></sc-if>
+<sc-if value="{{p.open}}"><div style="background:var(--sf2);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;font-size:13px"><sc-for list="{{p.lines}}" as="l"><div style="white-space:pre-wrap;overflow-wrap:anywhere">{{l.t}}</div></sc-for></div></sc-if>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<sc-if value="{{p.canAct}}"><button type="button" class="btn bp bs" onClick="{{p.approve}}">Approve</button><button type="button" class="btn bs" onClick="{{p.edit}}">Edit</button><button type="button" class="btn bs" onClick="{{p.reject}}">Reject</button></sc-if>
+<sc-if value="{{p.isFailed}}"><button type="button" class="btn bp bs" onClick="{{p.retry}}">Retry</button><button type="button" class="btn bs" onClick="{{p.edit}}">Edit</button><button type="button" class="btn bs" onClick="{{p.reject}}">Reject</button></sc-if>
+<sc-if value="{{p.isRetrying}}"><span style="display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mu)"><svg class="spin" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path></svg>Retrying…</span></sc-if>
+<button type="button" class="btn bs" onClick="{{p.toggle}}">{{p.detLbl}}</button>
+</div>
+</section>
+</sc-for>
+<sc-if value="{{apprEmpty}}"><section class="card" style="padding:40px 20px;text-align:center;color:var(--mu)"><div style="font-weight:600;color:var(--tx);margin-bottom:4px">All clear</div>Nothing is waiting for approval. Downloads, Overleaf pushes, emails, reminders and form openings will appear here first.</section></sc-if>
+</sc-if>
+<sc-if value="{{apprShowAudit}}">
+<section class="card" style="padding:18px;display:flex;flex-direction:column;gap:4px"><h3 style="font-size:16px;margin-bottom:8px">Audit history</h3>
+<sc-for list="{{audit}}" as="a" hint-placeholder-count="4"><div style="display:grid;grid-template-columns:110px 1fr;gap:10px;font-size:13px;border-top:1px solid var(--bd);padding:9px 0"><span style="color:var(--mu)">{{a.t}}</span><span>{{a.text}}</span></div></sc-for>
+</section>
+</sc-if>
+</div>
+</sc-if>
+
+</div>
+</main>
+
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{false}}"><div role="status" style="position:fixed;right:20px;bottom:20px;max-width:380px;background:var(--tx);color:var(--bg);padding:12px 16px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.22);font-size:13px;font-weight:500;z-index:50">{{toast}}</div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1400}}'>
+const TODAY='2026-12-24';
+const ME={name:'Ananya Rao',email:'ananya.rao@example.com',phone:'+91 90000 00000',loc:'Bengaluru, India',web:'github.com/ananya-rao-demo'};
+const STATUSES=['Not Started','Resume Generated','Pending Review','Ready to Apply','Applied','Follow-up Required','Interview Scheduled','Rejected','Selected','On Hold'];
+const SUBMITTED=['Applied','Follow-up Required','Interview Scheduled','Rejected','Selected'];
+const SCOL={'Not Started':'#8a94a6','Resume Generated':'#4c6ef5','Pending Review':'#e8a33d','Ready to Apply':'#12a594','Applied':'#3b82c4','Follow-up Required':'#e8590c','Interview Scheduled':'#2f9e44','Rejected':'#c92a2a','Selected':'#7048e8','On Hold':'#a0a8b4'};
+const SK=[
+['Python','\\bpython\\b','v','Fintrack Labs + Datanest · 5 yrs'],
+['LangGraph','langgraph','v','Fintrack Labs multi-agent workflow · DocPilot'],
+['LangChain','langchain','v','DocPilot · DeepLearning.AI certificate'],
+['LlamaIndex','llama ?index','v','MedQuery project'],
+['RAG','\\brag\\b|retrieval[- ]augmented','v','Fintrack Labs RAG over 120k docs · MedQuery'],
+['Agentic AI','agentic|multi-agent|\\bagents?\\b','v','Fintrack Labs LangGraph agents · DocPilot'],
+['FastAPI','fastapi','v','Fintrack Labs services'],
+['Django','django','v','Datanest Solutions'],
+['Vector databases','vector (db|database|store)|pgvector|qdrant|pinecone','v','pgvector at Fintrack · Qdrant in MedQuery'],
+['PostgreSQL','postgres','v','Datanest Solutions · Fintrack Labs'],
+['SQL','\\bsql\\b','v','Profile · languages'],
+['Redis','redis','v','Fintrack Labs caching'],
+['Celery','celery','v','Fintrack Labs workers'],
+['Docker','docker','v','Profile · tools'],
+['AWS','\\baws\\b','v','AWS Cloud Practitioner · EC2, S3, Lambda'],
+['LLM evaluation','evaluat|\\bevals?\\b|ragas','v','Fintrack Labs RAGAS harness'],
+['Prompt engineering','prompt','v','Profile · AI skills'],
+['Airflow','airflow','v','Datanest Solutions ETL'],
+['Hugging Face','hugging ?face|transformers','v','Profile · AI skills'],
+['TypeScript','typescript','v','Profile · languages'],
+['React','\\breact\\b','v','Datanest admin dashboard'],
+['Payments / fintech','fintech|payment|reconciliation|banking','v','Fintrack Labs invoice reconciliation'],
+['PyTorch','pytorch','p','Listed as basic · no project evidence'],
+['Fine-tuning','fine[- ]?tun|lora','p','Course project only · not in employment'],
+['Healthcare domain','healthcare|clinical|hospital','p','MedQuery side project only'],
+['Distributed systems','distributed','p','Celery workers · limited scope'],
+['Kubernetes','kubernetes|\\bk8s\\b','m',''],
+['MLflow / MLOps','mlflow|mlops','m',''],
+['Kafka','kafka','m',''],
+['Spark','\\bspark\\b','m',''],
+['GCP','\\bgcp\\b|google cloud','m',''],
+['Azure','azure','m',''],
+['Go','golang','m',''],
+['Java','\\bjava\\b','m',''],
+['Recommender systems','recommend','m','']
+];
+const PROJ={
+docpilot:{n:'DocPilot — agentic research assistant',t:'LangGraph, Tavily API, Streamlit',b:'Multi-step research agent with tool calling, citation checks and a human approval step before final answers.',k:['agent','langgraph','langchain','tool','research']},
+medquery:{n:'MedQuery — RAG over clinical guidelines',t:'LlamaIndex, Qdrant, FastAPI',b:'Hybrid retrieval with reranking over 3,200 public guideline PDFs; evaluated with RAGAS (faithfulness 0.91).',k:['rag','retrieval','clinical','health','vector','llamaindex']},
+expense:{n:'SplitEasy — expense-sharing Android app',t:'Kotlin, Firebase',b:'Personal app for splitting group expenses; 1,000+ Play Store installs.',k:['android','mobile','kotlin']},
+parser:{n:'ResumeParse — PDF resume parser',t:'spaCy, Python',b:'Rule- and NER-based parser that extracts sections and dates from PDF resumes.',k:['nlp','spacy','parsing']}
+};
+const pn=id=>PROJ[id].n.split(' — ')[0];
+const BASE={
+summary:'Software engineer with 5 years of experience building Python backends and data pipelines, now focused on LLM applications.',
+skills:[['Languages','Python, SQL, TypeScript'],['AI / LLM','LangChain, LangGraph, LlamaIndex, RAG, Hugging Face, PyTorch (basic)'],['Backend','FastAPI, Django, Celery, Redis, Pydantic'],['Data','PostgreSQL, pgvector, Qdrant, Airflow'],['Cloud & tooling','Docker, AWS (EC2, S3, Lambda), GitHub Actions']],
+exp:[
+{r:'ML Engineer',o:'Fintrack Labs',d:'Jul 2023 – Present',b:['Built a FastAPI + Celery service for invoice reconciliation using a LangGraph multi-agent workflow, cutting manual review time by 38%.','Designed a RAG pipeline over 120k policy documents with pgvector and hybrid search.','Added Pydantic-validated structured outputs and Redis caching, reducing p95 latency from 4.1s to 1.6s.','Set up an LLM evaluation harness (RAGAS plus custom rubrics) run on every release.']},
+{r:'Software Engineer',o:'Datanest Solutions',d:'Aug 2021 – Jun 2023',b:['Built Airflow ETL pipelines in Python processing 2M records a day.','Developed REST APIs with Django and PostgreSQL for 3 client products.','Built a React admin dashboard for internal support teams.']}
+],
+projects:['docpilot','medquery','expense','parser'],
+edu:'B.Tech, Computer Science & Engineering — VIT Vellore, 2017–2021 · CGPA 8.6',
+certs:'AWS Certified Cloud Practitioner (2022) · LangChain for LLM Application Development, DeepLearning.AI (2024)'
+};
+const NAV=[
+['dashboard','Dashboard','M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z'],
+['apps','My Applications','M3 7h18v13H3zM8 7V4h8v3M3 12h18'],
+['create','Create Application','M12 5v14M5 12h14'],
+['profile','Master Career Profile','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6'],
+['library','Resume Library','M6 3h9l5 5v13H6zM15 3v5h5M9 13h6M9 17h6'],
+['emails','Email Drafts','M3 6h18v12H3zM3 6l9 7 9-7'],
+['reminders','Reminders','M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4'],
+['interview','Interview Preparation','M4 5h16v11H9l-5 4z'],
+['analytics','Application Analytics','M4 20V11M10 20V5M16 20v-7M21 20H3'],
+['integrations','Integrations','M9 7V3M15 7V3M7 7h10v4a5 5 0 0 1-10 0zM12 16v5'],
+['settings','Settings','M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12h2M3 12h2M12 3v2M12 19v2M17 7l1.4-1.4M5.6 18.4L7 17M17 17l1.4 1.4M5.6 5.6L7 7']
+];
+const KIND_IC={email:'M3 6h18v12H3zM3 6l9 7 9-7',push:'M12 16V4M7 9l5-5 5 5M4 20h16',download:'M12 4v12M7 11l5 5 5-5M4 20h16',reminder:'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4',form:'M5 3h14v18H5zM9 8h6M9 12h6M9 16h3'};
+const KIND_LBL={email:'Email',push:'Overleaf push',download:'Download',reminder:'Reminder',form:'Application form'};
+const CHIPS=['Rewrite my professional summary','Highlight my Agentic AI experience','Remove an irrelevant project','Make my resume one page','Reorder my technical skills','Improve ATS keyword coverage','Improve my experience descriptions','Add the MedQuery project','Add Kubernetes to my skills'];
+const OFF={'Asia/Kolkata':330,'UTC':0,'Asia/Singapore':480,'Europe/London':0,'America/New_York':-300,'America/Los_Angeles':-480};
+const TZS={'Asia/Kolkata':'IST','UTC':'UTC','Asia/Singapore':'SGT','Europe/London':'GMT','America/New_York':'EST','America/Los_Angeles':'PST'};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const fmtD=s=>{ if(!s) return ''; const d=new Date(s+'T00:00:00Z'); return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'}); };
+const fmtDW=s=>{ if(!s) return ''; const d=new Date(s+'T00:00:00Z'); return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}); };
+const nowLbl=()=>{ const d=new Date(); return fmtD(TODAY)+', '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); };
+const hist=t=>({t:nowLbl()+' · '+t});
+const reOf=name=>{ const s=SK.find(x=>x[0]===name); return new RegExp(s?s[1]:name,'i'); };
+const utcOf=(time,tz)=>{ const p=(time||'00:00').split(':').map(Number); let t=p[0]*60+p[1]-(OFF[tz]||0); t=((t%1440)+1440)%1440; return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')+' UTC'; };
+const byDate=(a,b)=>(a.date+a.time).localeCompare(b.date+b.time);
+const pct=(a,b)=>b?Math.round(a/b*100)+'%':'—';
+const norm=s=>(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const fileOf=(a,n)=>a.company.split(' ')[0]+'_'+a.title.replace(/[^A-Za-z0-9]/g,'')+'_v'+n+'.pdf';
+const ST_TONE={pass:['var(--oks)','var(--ok)'],warn:['var(--was)','var(--wa)'],err:['var(--ers)','var(--er)'],info:['var(--acs)','var(--ac)'],neutral:['var(--sf2)','var(--tx)']};
+const tone=k=>ST_TONE[k]||ST_TONE.neutral;
+
+function analyzeJD(text,extra){
+  const t=text||''; const m=t.search(/preferred|nice to have|good to have|bonus/i);
+  const reqPart=m>=0?t.slice(0,m):t, prefPart=m>=0?t.slice(m):'';
+  const req=[],pref=[];
+  SK.forEach(([name,src,st,ev])=>{ const re=new RegExp(src,'i'); let s=st,e=ev; if(extra.includes(name)){s='v';e='Master Profile · added by you';} const row={name,st:s,ev:s==='m'?'Not in your Master Profile':e}; if(re.test(reqPart)) req.push(row); else if(re.test(prefPart)) pref.push(row); });
+  const ym=t.match(/(\d+)\s*\+?\s*years?/i); const yrs=ym?+ym[1]:null; const expOk=yrs==null||yrs<=5;
+  const edu=/ph\.?d/i.test(t)?{txt:'PhD or Master’s requested — you hold a B.Tech',ok:false}:(/b\.?tech|bachelor|degree|computer science/i.test(t)?{txt:'B.Tech / CS degree — matches (VIT Vellore, 2021)',ok:true}:{txt:'Not specified',ok:true});
+  const locs=[...new Set((t.match(/\b(Bengaluru|Bangalore|Pune|Hyderabad|Chennai|Gurugram|Mumbai|Delhi|Noida|Remote|Hybrid)\b/gi)||[]).map(x=>x[0].toUpperCase()+x.slice(1).toLowerCase()))];
+  const locOk=locs.some(l=>/bengaluru|bangalore|remote/i.test(l));
+  const resp=t.split('\n').filter(l=>/^\s*[-•]\s+/.test(l)).map(l=>l.replace(/^\s*[-•]\s+/,'').trim()).slice(0,6);
+  const val=r=>r.st==='v'?1:r.st==='p'?0.5:0;
+  const rs=req.length?req.reduce((a,r)=>a+val(r),0)/req.length:1;
+  const ps=pref.length?pref.reduce((a,r)=>a+val(r),0)/pref.length:1;
+  const score=Math.max(0,Math.min(99,Math.round(rs*65+ps*20+(expOk?10:3)+(edu.ok?5:0))));
+  const ver=req.filter(r=>r.st==='v').map(r=>r.name), gaps=[...req,...pref].filter(r=>r.st!=='v');
+  const reqGaps=req.filter(r=>r.st!=='v').map(r=>r.name);
+  const strategy=(ver.length?'Lead with '+ver.slice(0,3).join(', ')+' — all verified in your profile. ':'')+(reqGaps.length?'For '+reqGaps.join(', ')+': describe only what your profile supports and don’t present it as a core skill. ':'Every required skill is verified. ')+(score>=75?'Mode A (tailor your existing resume) fits: its structure already covers this role.':'Mode B (build from Master Profile) fits better: reselect projects that carry real evidence for this role.');
+  return {req,pref,yrs,expOk,edu,locs,locOk,resp,score,gaps,strategy,
+    v:[...req,...pref].filter(r=>r.st==='v').length,p:[...req,...pref].filter(r=>r.st==='p').length,mm:[...req,...pref].filter(r=>r.st==='m').length,
+    rv:req.filter(r=>r.st==='v').length,rp:req.filter(r=>r.st==='p').length,pv:pref.filter(r=>r.st==='v').length};
+}
+function resumeText(c){ return [c.summary,...c.skills.map(s=>s[0]+' '+s[1]),...c.exp.reduce((a,j)=>a.concat([j.r,j.o],j.b),[]),...c.projects.map(p=>PROJ[p].n+' '+PROJ[p].t+' '+PROJ[p].b),BASE.edu,BASE.certs].join(' \n '); }
+function units(c){ return c.exp.reduce((a,j)=>a+j.b.length,0)+c.projects.length*2+c.skills.length; }
+function pagesOf(c){ return units(c)>16?2:1; }
+function tailor(a,mode){
+  const c=clone(BASE); const be=a.cat==='Backend';
+  c.summary=be?'Backend engineer with 5 years building Python services — FastAPI, Django, Celery and PostgreSQL — including production LLM features since 2023.':'ML engineer with 5 years of Python backend experience and production LLM work since 2023 — LangGraph multi-agent workflows, RAG over 120k documents and release-gated evaluation.';
+  const order=be?['Backend','Data','Languages','AI / LLM','Cloud & tooling']:['AI / LLM','Backend','Data','Languages','Cloud & tooling'];
+  c.skills.sort((x,y)=>order.indexOf(x[0])-order.indexOf(y[0]));
+  const t=(a.jd||'').toLowerCase(); const rel=id=>PROJ[id].k.filter(k=>t.includes(k)).length;
+  c.projects.sort((x,y)=>rel(y)-rel(x));
+  if(mode==='B'){ c.projects=c.projects.filter(id=>rel(id)>0).slice(0,3); if(!c.projects.length) c.projects=['docpilot','medquery']; c.exp[1].b=c.exp[1].b.slice(0,2); }
+  return c;
+}
+function makeEmail(a,type,rname){
+  const nm=(rname||'').trim(); const first=nm.split(' ')[0];
+  const formal=type==='HR'||type==='General application';
+  const hi=formal?(nm?'Dear '+nm+',':'Dear Hiring Team,'):(first?'Hi '+first+',':'Hi there,');
+  const work=a.cat==='Backend'?'At Fintrack Labs I build Python services with FastAPI, Celery and PostgreSQL, including production LLM features':'At Fintrack Labs I build LangGraph multi-agent workflows and RAG pipelines in production';
+  let body,subject;
+  if(type==='Referral'){ subject='Referral request — '+a.title+' at '+a.company; body=hi+'\n\nI hope you’re doing well. '+a.company+' has an opening for '+a.title+' and I’d like to apply. '+work+', which lines up closely with the role.\n\nWould you be comfortable referring me? My tailored resume is attached, and I’m happy to send a short note for the referral form.\n\nThank you,\nAnanya Rao\n'+ME.phone; }
+  else { subject='Application: '+a.title+' — Ananya Rao'; body=hi+'\n\nI’m applying for the '+a.title+' role at '+a.company+'. '+work+', and I’d welcome the chance to bring that experience to your team.\n\nMy resume, tailored to the role, is attached. Would you be open to a short call in the coming week?\n\n'+(formal?'Kind regards':'Best regards')+',\nAnanya Rao\n'+ME.phone; }
+  return {subject,body};
+}
+function fabCheck(text,extra){
+  const lo=text.toLowerCase(); if(!/\b(add|include|mention|say|claim|put|list)\b/.test(lo)) return null;
+  for(const s of SK){ if(s[2]!=='m'||extra.includes(s[0])) continue; if(new RegExp(s[1],'i').test(lo)) return s[0]; }
+  if(/ph\.?d|team lead|led a team|managed a team|\b\d{2}\+? years/.test(lo)) return 'That claim';
+  return null;
+}
+function pickOp(text){
+  const t=text.toLowerCase();
+  if(/summary/.test(t)) return 'summary';
+  if(/agentic|agent|langgraph/.test(t)) return 'agentic';
+  if(/one page|1 page|one-page|single page|shorten|shorter/.test(t)) return 'onePage';
+  if(/remove|drop|delete/.test(t)) return 'removeProj';
+  if(/\bats\b|keyword/.test(t)) return 'ats';
+  if(/add/.test(t)&&/project|docpilot|medquery|spliteasy|resumeparse/.test(t)) return 'addProj';
+  if(/reorder|order/.test(t)&&/skill/.test(t)) return 'skills';
+  if(/improve|experience|bullet|stronger|tighten/.test(t)) return 'improve';
+  if(/skill/.test(t)) return 'skills';
+  return 'help';
+}
+const OPS={
+  summary:(c,a)=>{ const s=a.cat==='Backend'?'Python backend engineer with 5 years shipping FastAPI and Django services on PostgreSQL, Redis and Celery, plus production LLM features at Fintrack Labs since 2023.':'ML engineer with 5 years of experience and production LLM systems since 2023: LangGraph multi-agent workflows, RAG over 120k documents and evaluation on every release. Keen to bring this to '+a.focus+' at '+a.company+'.'; if(c.summary===s) return {noop:'The summary already uses this wording. Tell me what to emphasise and I’ll rewrite it.'}; c.summary=s; return {c,sec:'Summary',msg:'Rewrote the professional summary around your verified LLM work. Only the Summary section changed.'}; },
+  agentic:c=>{ const nb='Built a LangGraph multi-agent workflow with human-in-the-loop checkpoints for invoice reconciliation, served via FastAPI and Celery; cut manual review time by 38%.'; if(c.exp[0].b[0]===nb&&c.projects[0]==='docpilot') return {noop:'Your Agentic AI work already leads both Experience and Projects.'}; c.exp[0].b=[nb,...c.exp[0].b.filter(x=>!/invoice reconciliation/.test(x))]; if(!c.projects.includes('docpilot')) c.projects.unshift('docpilot'); else c.projects=['docpilot',...c.projects.filter(p=>p!=='docpilot')]; return {c,sec:'Experience, Projects',msg:'Moved the LangGraph multi-agent workflow to the first Fintrack Labs bullet and DocPilot to the top of Projects. Wording comes from your Master Profile — no new claims.'}; },
+  removeProj:(c,a,ctx,text)=>{ const t=(text||'').toLowerCase(); let id=Object.keys(PROJ).find(k=>c.projects.includes(k)&&(t.includes(k)||t.includes(pn(k).toLowerCase()))); if(!id) id=['expense','parser'].find(p=>c.projects.includes(p)); if(!id) return {noop:'Every remaining project matches this JD, so Projects is unchanged. Name a project if you still want one removed.'}; c.projects=c.projects.filter(p=>p!==id); return {c,sec:'Projects',msg:'Removed “'+pn(id)+'” — it doesn’t support any requirement in this JD. It stays in your Master Profile.'}; },
+  onePage:c=>{ if(pagesOf(c)===1) return {noop:'Already one page — nothing needs cutting.'}; const cut=[]; if(c.exp[1].b.some(b=>/React/.test(b))){ c.exp[1].b=c.exp[1].b.filter(b=>!/React/.test(b)); cut.push('the React dashboard bullet'); } for(const p of ['parser','expense']){ if(pagesOf(c)===1) break; if(c.projects.includes(p)){ c.projects=c.projects.filter(x=>x!==p); cut.push(pn(p)); } } if(pagesOf(c)>1){ c.exp[0].b=c.exp[0].b.slice(0,3); cut.push('the fourth Fintrack bullet'); } return {c,sec:'Experience, Projects',msg:'Fits on one page now. Removed '+cut.join(', ')+' — the least relevant items for this JD. Fonts and margins unchanged.'}; },
+  skills:c=>{ const want=['AI / LLM','Backend','Data','Languages','Cloud & tooling']; const cur=c.skills.map(s=>s[0]); const ord=JSON.stringify(cur)===JSON.stringify(want)?['Languages','AI / LLM','Backend','Data','Cloud & tooling']:want; c.skills.sort((x,y)=>ord.indexOf(x[0])-ord.indexOf(y[0])); return {c,sec:'Skills',msg:'Reordered Technical Skills: '+ord.join(' → ')+'. Same skills, new order.'}; },
+  ats:(c,a,ctx)=>{ const an=ctx.an(a); const txt=resumeText(c); const add=[],part=[],miss=[]; [...an.req,...an.pref].forEach(r=>{ if(reOf(r.name).test(txt)) return; if(r.st==='v') add.push(r.name); else if(r.st==='p') part.push(r.name); else miss.push(r.name); }); const tail=(part.length?' Left out '+part.join(', ')+' (only partial evidence).':'')+(miss.length?' Skipped '+miss.join(', ')+' — not in your Master Profile.':''); if(!add.length) return {noop:'All verified keywords from this JD are already on your resume.'+tail}; const i=c.skills.findIndex(s=>s[0]==='AI / LLM'); c.skills[i][1]+=', '+add.join(', '); return {c,sec:'Skills',msg:'Added '+add.length+' verified keyword'+(add.length>1?'s':'')+' to Skills: '+add.join(', ')+'.'+tail}; },
+  addProj:(c,a,ctx,text)=>{ const t=(text||'').toLowerCase(); let id=Object.keys(PROJ).find(k=>t.includes(k)||t.includes(pn(k).toLowerCase())); if(!id) id=['medquery','docpilot','parser','expense'].find(k=>!c.projects.includes(k)); if(!id) return {noop:'All four projects in your Master Profile are already on this resume.'}; if(c.projects.includes(id)) return {noop:pn(id)+' is already on this resume.'}; c.projects.push(id); return {c,sec:'Projects',msg:'Added “'+pn(id)+'” from your Master Profile to Projects.'+(pagesOf(c)>1?' Heads-up: the resume is now two pages.':'')}; },
+  improve:c=>{ const nb=['Built and maintained Airflow ETL pipelines in Python, processing 2M records a day.','Delivered REST APIs with Django and PostgreSQL across 3 client products.']; const next=c.exp[1].b.some(b=>/React/.test(b))?nb.concat(['Built a React admin dashboard used by internal support teams.']):nb; if(JSON.stringify(next)===JSON.stringify(c.exp[1].b)) return {noop:'Those bullets are already tightened. Tell me which role to work on next.'}; c.exp[1].b=next; return {c,sec:'Experience',msg:'Tightened the Datanest Solutions bullets with stronger verbs. Same facts and numbers — nothing added.'}; }
+};
+function validate(v){
+  const c=v.c, pg=pagesOf(c);
+  return [
+    ['LaTeX compilation','pass',v.recovered?'Compiled after automatic recovery (see log below)':'latexmk · pdfLaTeX · 0 errors, 0 warnings'],
+    ['PDF generation','pass',pg+' page'+(pg>1?'s':'')+' · A4 · all fonts embedded'],
+    ['Formatting consistency','pass','Headings, bullets and date alignment are consistent'],
+    ['Text overflow',pg>1?'warn':'pass',pg>1?'Content runs onto page 2':'No overflow'],
+    ['Broken links','pass','2 links checked (email, GitHub)'],
+    ['Missing information','pass','Name, contact, education and dates present'],
+    ['Incorrect dates','pass','No overlapping roles; no future dates'],
+    ['Unsupported claims','pass','Every bullet traces to a Master Profile entry'],
+    ['Page count',pg>1?'warn':'pass',pg>1?'2 pages — 1 page is recommended at 5 years of experience':'1 page'],
+    ['PDF text vs intended content','pass','Extracted text matches the source (99.6%)']
+  ].map(([name,st,detail])=>({name,st,detail,pass:st==='pass',lbl:st==='pass'?'Passed':'Warning',bg:tone(st)[0],fg:tone(st)[1],ic:st==='pass'?'✓':'!'}));
+}
+function esc(s){ return String(s).replace(/\\/g,'\\textbackslash{}').replace(/([&%$#_])/g,'\\$1').replace(/ — /g,' --- ').replace(/–/g,'--'); }
+function toTex(c,tpl,v){
+  const L=['% CareerPilot AI · v'+v.n+' · '+v.label, tpl==='orig'?'% Template: original Ananya_Rao_Resume.tex (preserved)':'% Template: '+(tpl==='classic'?'ATS Classic':'ATS Compact'),
+  '\\documentclass['+(tpl==='compact'?'10pt':'11pt')+']{article}','\\usepackage[a4paper,margin=0.7in]{geometry}','\\usepackage[hidelinks]{hyperref}','\\usepackage{enumitem}'];
+  if(v.recovered) L.push('\\usepackage{fontawesome5} % added by compile recovery');
+  L.push('\\pagestyle{empty}','\\begin{document}');
+  if(tpl==='orig') L.push('\\begin{center}');
+  L.push('{\\LARGE\\textbf{'+ME.name+'}}\\\\', esc(ME.loc)+' $\\cdot$ \\href{mailto:'+ME.email+'}{'+ME.email+'} $\\cdot$ '+esc(ME.phone)+' $\\cdot$ \\url{'+ME.web+'}');
+  if(tpl==='orig') L.push('\\end{center}');
+  L.push('','\\section*{Summary}',esc(c.summary),'','\\section*{Technical Skills}');
+  c.skills.forEach(s=>L.push('\\textbf{'+esc(s[0])+':} '+esc(s[1])+' \\\\'));
+  L.push('','\\section*{Experience}');
+  c.exp.forEach(j=>{ L.push('\\textbf{'+esc(j.r)+'}, '+esc(j.o)+' \\hfill '+esc(j.d)); L.push('\\begin{itemize}[leftmargin=*,nosep]'); j.b.forEach(b=>L.push('  \\item '+esc(b))); L.push('\\end{itemize}'); });
+  L.push('','\\section*{Projects}','\\begin{itemize}[leftmargin=*,nosep]');
+  c.projects.forEach(id=>{ const p=PROJ[id]; L.push('  \\item \\textbf{'+esc(p.n)+'} ('+esc(p.t)+'): '+esc(p.b)); });
+  L.push('\\end{itemize}','','\\section*{Education}',esc(BASE.edu),'','\\section*{Certifications}',esc(BASE.certs),'\\end{document}');
+  return L.join('\n');
+}
+function iqFor(a,c){
+  const pj=c.projects.map(pn);
+  return [
+    ['Technical','How would you decide between fine-tuning and RAG for '+a.focus+'?','JD · RAG and model requirements'],
+    ['Technical','How do you keep p95 latency low when an LLM call sits in the request path?','Resume · Fintrack latency 4.1s → 1.6s'],
+    ['Python','How does Pydantic help when parsing structured LLM output, and what do you do when validation fails?','Resume · Pydantic structured outputs'],
+    ['Python','When would you use asyncio inside FastAPI versus pushing work to Celery?','JD · Python services'],
+    ['Agentic AI','How do you stop an agent loop from running forever or calling a tool it shouldn’t?','JD · agentic workflows'],
+    ['Agentic AI','Where did you place human-in-the-loop checkpoints in the reconciliation workflow, and why there?','Resume · Fintrack multi-agent workflow'],
+    ['LangChain & LangGraph','Explain LangGraph state, nodes and conditional edges using your reconciliation graph.','Resume · LangGraph'],
+    ['LangChain & LangGraph','When would you choose a plain LangChain chain over a LangGraph graph?','JD · LangChain / LangGraph'],
+    ['RAG','How did you choose chunk size and hybrid-search weights for 120k policy documents?','Resume · RAG over 120k documents'],
+    ['RAG','How would you measure and improve faithfulness in a RAG system?','JD · evaluation of LLM outputs'],
+    ['System design','Design a '+a.focus+' pipeline that handles 10k documents a day with human review.','JD · responsibilities'],
+    ['System design','How would you version prompts, models and indexes so a bad release can be rolled back?','JD · evaluation ownership'],
+    ['Project-based','Walk me through '+(pj[0]||'your strongest project')+': what failed first, and what did you change?','Resume · '+(pj[0]||'Projects')],
+    ['Project-based','What would you do differently in '+(pj[1]||pj[0]||'your last project')+' with another month?','Resume · '+(pj[1]||pj[0]||'Projects')],
+    ['HR','Why '+a.company+', and why this role now?','General'],
+    ['HR','Tell me about a time you pushed back on a deadline because quality was at risk.','General']
+  ].map(([cat,q,basis])=>({cat,q,basis}));
+}
+const IQ_CATS=['All','Technical','Python','Agentic AI','LangChain & LangGraph','RAG','System design','Project-based','HR'];
+
+const JD={
+a1:'Senior GenAI Engineer — Helix Health AI (Bengaluru, Hybrid)\nHelix builds clinical-document AI for hospital networks.\nResponsibilities:\n- Design agentic workflows with LangGraph that summarise and code clinical notes\n- Build RAG pipelines over clinical guidelines using vector databases\n- Ship FastAPI services and own evaluation of LLM outputs\n- Work with clinicians on safety reviews before release\nRequirements: 4+ years of Python, LangChain or LangGraph, RAG, PostgreSQL, Docker and AWS. B.Tech or equivalent degree in Computer Science.\nPreferred: fine-tuning (LoRA), Kubernetes, MLflow.',
+a2:'Agentic AI Engineer — Kestrel Fintech (Remote, India)\nKestrel automates reconciliation and dispute handling for payment companies.\nResponsibilities:\n- Build multi-agent systems in LangGraph that triage payment disputes\n- Expose agents through FastAPI with Pydantic-validated outputs\n- Run background jobs with Celery and Redis\n- Measure agent accuracy with offline evals\nRequirements: 3+ years of Python, LangGraph, FastAPI, Redis, Celery, PostgreSQL.\nNice to have: Kafka, GCP.',
+a3:'AI Engineer — Northwind Analytics (Pune)\nNorthwind builds analytics copilots for retail and supply-chain teams.\nResponsibilities:\n- Build RAG assistants over business reports with LlamaIndex or LangChain\n- Write SQL and Python pipelines that feed the assistants, orchestrated in Airflow\n- Evaluate answer quality and track regressions\nRequirements: 3+ years of Python and SQL, RAG, Airflow, Docker. Bachelor’s degree in CS or a related field.\nGood to have: Spark, Azure.',
+a4:'ML Engineer, LLM Platform — Lumen Logistics (Hyderabad)\nLumen’s platform team serves fine-tuned models to 40 internal product teams.\nResponsibilities:\n- Fine-tune open models with PyTorch and Hugging Face (LoRA)\n- Run training and serving on Kubernetes with MLflow tracking\n- Build evaluation pipelines for model releases\nRequirements: 4+ years of Python, PyTorch, Hugging Face, fine-tuning, Kubernetes, MLflow, Docker.\nPreferred: distributed training, AWS.',
+a5:'Backend Engineer (Python) — Orbit Cloud (Bengaluru)\nOrbit runs a usage-billing platform for SaaS companies.\nResponsibilities:\n- Build Python services with FastAPI and PostgreSQL\n- Design event pipelines on Kafka and caching with Redis\n- Deploy with Docker and Kubernetes\nRequirements: 3+ years of Python backend experience, FastAPI or Django, PostgreSQL, Redis, Kafka, Docker, Kubernetes.\nPreferred: Go (golang), GCP, distributed systems.',
+a6:'Applied Scientist — Quanta Retail Labs (Gurugram)\nResponsibilities:\n- Research and ship recommendation models for 30M shoppers\n- Fine-tune transformer models in PyTorch on Spark-prepared data\nRequirements: PhD or Master’s in ML, 5+ years of applied research, PyTorch, Spark, fine-tuning, recommender systems.\nPreferred: published papers, Kubernetes.',
+a7:'LLM Engineer — Meridian Edtech (Remote)\nMeridian builds AI tutors for school students in India.\nResponsibilities:\n- Build tutoring flows with LangChain and RAG over curriculum content\n- Own prompt engineering and evaluation of tutor answers\n- Ship features in a TypeScript and React front end with Python APIs\nRequirements: 2+ years with Python and LLM applications, LangChain, RAG, TypeScript.\nNice to have: Hugging Face, Azure.',
+a8:'Python Developer — Saffron Pay (Chennai)\nResponsibilities:\n- Build payment APIs in Django and PostgreSQL\n- Run settlement jobs with Celery\nRequirements: 3+ years of Python, Django, PostgreSQL, Celery, payments experience.\nPreferred: Java, AWS.'
+};
+const SAMPLE_JDS=[
+{company:'Tessel Robotics',title:'Applied AI Engineer (Agents)',url:'https://jobs.tessel.example/applied-ai',rname:'Kavya Nair',remail:'kavya@tessel.example',text:'Applied AI Engineer (Agents) — Tessel Robotics, Bengaluru\nTessel builds AI agents that plan warehouse robot tasks.\nResponsibilities:\n- Build multi-agent systems with LangGraph and tool calling\n- Develop RAG over maintenance manuals\n- Ship Python services with FastAPI and Docker\n- Define evaluation for agent reliability\nRequirements: 3+ years of Python, LangGraph or LangChain, RAG, PostgreSQL, AWS.\nNice to have: Kubernetes, PyTorch, distributed systems.'},
+{company:'Northwind Analytics',title:'AI Engineer',url:'https://careers.northwind.example/ai-engineer',rname:'',remail:'',text:JD.a3}
+];
+const OCR_TEXT='GenAI Developer — Vireo Insurance (Mumbai)\nVireo is automating claims intake with LLMs.\nResponsibilities:\n- Build RAG over policy documents and claim notes\n- Create prompt engineering and evaluation workflows\n- Ship FastAPI services on AWS\nRequirements: 3+ years of Python, RAG, LangChain, FastAPI, AWS.\nPreferred: Azure, fine-tuning.';
+
+const SEED=[
+{id:'a1',company:'Helix Health AI',title:'Senior GenAI Engineer',loc:'Bengaluru · Hybrid',cat:'GenAI / LLM',focus:'clinical-document AI',status:'Pending Review',added:'2026-12-20',updated:'2026-12-21',url:'https://careers.helixhealth.example/jobs/412',rec:{name:'Priya Menon',role:'Talent Acquisition Lead',email:'priya.menon@helixhealth.example'},gen:true,extra:[['agentic','Chat: Highlight my Agentic AI experience','2026-12-21']],email:{want:true,type:'Recruiter',status:'Awaiting approval'},iq:true,check:{0:true,1:true,5:true},
+ chat:[{r:'ai',t:'v2 is tailored for Senior GenAI Engineer. Ask for a change and I’ll edit only that section, using facts from your Master Profile.'},{r:'user',t:'Highlight my Agentic AI experience'},{r:'ai',t:'Moved the LangGraph multi-agent workflow to the first Fintrack Labs bullet and DocPilot to the top of Projects. Wording comes from your Master Profile — no new claims.',steps:['LaTeX updated · Experience, Projects only','PDF compiled · 2 pages','Validation · 8/10 passed','Saved v3 · v1–v2 kept']}],
+ hist:['21 Dec · v3 created from chat: “Highlight my Agentic AI experience”','21 Dec · Email draft created (Recruiter) and sent for approval']},
+{id:'a2',company:'Kestrel Fintech',title:'Agentic AI Engineer',loc:'Remote · India',cat:'GenAI / LLM',focus:'payment-dispute automation',status:'Ready to Apply',added:'2026-12-19',updated:'2026-12-22',url:'https://kestrel.example/careers/agentic-ai',rec:{name:'',role:'',email:''},gen:true,recovered:true,email:{want:false},check:{0:true,1:true,2:true,3:true},
+ hist:['19 Dec · v2 compile failed (Undefined control sequence \\faGithub) — recovered by adding fontawesome5, recompiled OK','19 Dec · You chose: no recruiter email','22 Dec · Overleaf push failed: token expired']},
+{id:'a3',company:'Northwind Analytics',title:'AI Engineer',loc:'Pune',cat:'GenAI / LLM',focus:'analytics copilots',status:'Applied',added:'2026-12-10',updated:'2026-12-12',url:'https://careers.northwind.example/ai-engineer',rec:{name:'Rahul Iyer',role:'Recruiter',email:'talent@northwind.example'},gen:true,email:{want:true,type:'Recruiter',status:'Sent',sentOn:'12 Dec'},check:{0:true,1:true,2:true,3:true,4:true,5:true,6:true},
+ hist:['12 Dec · Email sent to talent@northwind.example (approved)','12 Dec · Status → Applied']},
+{id:'a4',company:'Lumen Logistics',title:'ML Engineer, LLM Platform',loc:'Hyderabad',cat:'ML Engineering',focus:'an internal LLM platform',status:'Interview Scheduled',added:'2026-12-08',updated:'2026-12-23',url:'https://lumen.example/jobs/ml-platform',rec:{name:'Arjun Shah',role:'Hiring Manager',email:''},gen:true,extra:[['onePage','Chat: Make my resume one page','2026-12-09']],iq:true,check:{0:true,1:true,2:true,3:true,4:true,5:true},
+ hist:['9 Dec · v3 created from chat: “Make my resume one page”','23 Dec · Status → Interview Scheduled (30 Dec)']},
+{id:'a5',company:'Orbit Cloud',title:'Backend Engineer (Python)',loc:'Bengaluru',cat:'Backend',focus:'usage-billing services',status:'Follow-up Required',added:'2026-12-05',updated:'2026-12-17',url:'https://orbitcloud.example/careers/backend-python',rec:{name:'Sneha Kulkarni',role:'Engineering Recruiter',email:'sneha.k@orbitcloud.example'},gen:true,email:{want:true,type:'Recruiter',status:'Draft'},check:{0:true,1:true,2:true,3:true,4:true,5:true,6:true},hist:['17 Dec · Status → Follow-up Required']},
+{id:'a6',company:'Quanta Retail Labs',title:'Applied Scientist',loc:'Gurugram',cat:'ML Engineering',focus:'recommendations',status:'Rejected',added:'2026-12-02',updated:'2026-12-15',url:'https://quanta.example/jobs/applied-scientist',rec:{name:'',role:'',email:''},gen:true,check:{0:true},hist:['15 Dec · Status → Rejected']},
+{id:'a7',company:'Meridian Edtech',title:'LLM Engineer',loc:'Remote',cat:'GenAI / LLM',focus:'AI tutoring',status:'Not Started',added:'2026-12-23',updated:'2026-12-23',url:'https://meridian.example/careers/llm-engineer',rec:{name:'',role:'',email:''},gen:false},
+{id:'a8',company:'Saffron Pay',title:'Python Developer',loc:'Chennai',cat:'Backend',focus:'payment APIs',status:'On Hold',added:'2026-11-28',updated:'2026-12-04',url:'https://saffronpay.example/jobs/python',rec:{name:'',role:'',email:''},gen:true,hist:['4 Dec · Status → On Hold (relocation to Chennai under review)']}
+];
+function buildApp(s,mode,ctxExtra){
+  const a={...s,jd:s.jd||JD[s.id],tpl:s.tpl||'orig',check:s.check||{},iq:!!s.iq};
+  a.versions=[];
+  if(mode==='B'){ a.versions.push({n:1,label:'Generated from Master Profile (Mode B)',by:'Mode B',date:a.added,c:tailor(a,'B'),tpl:a.tpl}); }
+  else { a.versions.push({n:1,label:'Original — imported from Ananya_Rao_Resume.tex',by:'Import',date:a.added,c:clone(BASE),tpl:'orig'}); if(s.gen) a.versions.push({n:2,label:'Tailored for '+a.title+' (Mode A)',by:'Mode A',date:a.added,c:tailor(a,'A'),tpl:a.tpl,recovered:!!s.recovered}); }
+  (s.extra||[]).forEach(([op,label,date])=>{ const last=a.versions[a.versions.length-1]; const r=OPS[op](clone(last.c),a,null,''); if(r.c) a.versions.push({n:a.versions.length+1,label,by:'Chat',date,c:r.c,tpl:a.tpl}); });
+  a.cur=a.versions.length;
+  a.chat=s.chat||[{r:'ai',t:'Ask for a change and I’ll edit only that section, using facts from your Master Profile. Every edit recompiles, validates and saves a new version.'}];
+  if(s.email&&s.email.want){ const e=makeEmail(a,s.email.type,s.rec.name); a.email={...s.email,rname:s.rec.name,remail:s.rec.email,subject:e.subject,body:e.body}; } else a.email=s.email||null;
+  const d=fmtD(a.added);
+  a.history=(s.histBase||[d+' · Job description added (pasted text)',d+' · Analysed by Job Description Analysis Agent']).concat(s.gen&&!s.histBase?[d+' · v2 generated (Mode A · original template preserved)']:[]).concat(s.hist||[]).map(t=>({t}));
+  delete a.extra; delete a.hist; delete a.histBase;
+  return a;
+}
+const REM=[
+{id:'r1',appId:'a1',title:'Send recruiter email to Priya Menon',kind:'Send recruiter email',date:'2026-12-26',time:'09:30',tz:'Asia/Kolkata',email:ME.email,recur:'None',status:'Scheduled',incResume:true,incEmail:true},
+{id:'r2',appId:'a2',title:'Complete Kestrel Fintech application form',kind:'Complete application form',date:'2026-12-27',time:'19:00',tz:'Asia/Kolkata',email:ME.email,recur:'None',status:'Scheduled',incResume:true,incEmail:false},
+{id:'r3',appId:'a3',title:'Follow up with Northwind recruiter',kind:'Follow up with recruiter',date:'2026-12-29',time:'10:00',tz:'Asia/Kolkata',email:ME.email,recur:'Weekly',status:'Scheduled',incResume:true,incEmail:true},
+{id:'r4',appId:'a4',title:'Prepare for Lumen technical interview',kind:'Prepare for interview',date:'2026-12-28',time:'18:00',tz:'Asia/Kolkata',email:ME.email,recur:'Daily',status:'Scheduled',incResume:true,incEmail:false},
+{id:'r5',appId:'a5',title:'Check Orbit Cloud application status',kind:'Check application status',date:'2026-12-31',time:'11:00',tz:'Asia/Kolkata',email:ME.email,recur:'None',status:'Awaiting approval',incResume:false,incEmail:true},
+{id:'r6',appId:'a1',title:'Review tailored resume v2',kind:'Check application status',date:'2026-12-21',time:'18:00',tz:'Asia/Kolkata',email:ME.email,recur:'None',status:'Done',incResume:true,incEmail:false}
+];
+const APPR=[
+{id:'p1',appId:'a1',kind:'email',title:'Email draft ready to send',status:'pending',created:'21 Dec, 18:10'},
+{id:'p2',appId:'a2',kind:'push',title:'LaTeX ready to push to Overleaf',status:'failed',err:'Overleaf rejected the push: Git authentication token expired.',created:'22 Dec, 10:02'},
+{id:'p3',appId:'a1',kind:'download',title:'Resume ready for download',status:'pending',created:'21 Dec, 18:06'},
+{id:'p4',appId:'a5',kind:'reminder',title:'Reminder ready to schedule',refId:'r5',status:'pending',created:'23 Dec, 09:41'},
+{id:'p5',appId:'a2',kind:'form',title:'Application form ready to open',status:'pending',created:'23 Dec, 20:15'}
+];
+const AUDIT=[
+{t:'21 Dec, 18:04',text:'Approved · Reminder “Review tailored resume v2” scheduled — Helix Health AI'},
+{t:'19 Dec, 16:30',text:'Approved · Resume v2 PDF downloaded — Northwind Analytics'},
+{t:'12 Dec, 11:20',text:'Approved · Email sent to talent@northwind.example — Northwind Analytics'},
+{t:'12 Dec, 11:02',text:'Approved · Application form opened — Northwind Analytics (you submitted it yourself)'}
+];
+const newJd=()=>({id:'j'+Math.random().toString(36).slice(2,8),company:'',title:'',url:'',rname:'',remail:'',mode:'text',text:'',img:'',ocr:false,dupOk:false,skip:false});
+const newCr=()=>({step:1,resSrc:null,fileName:'',parsing:false,parsed:false,jds:[newJd()],err:'',analyzed:false,mode:'A',tpl:'orig',created:[]});
+const RF0={title:'',kind:'Follow up with recruiter',appId:'a1',date:'2026-12-28',time:'10:00',tz:'Asia/Kolkata',email:ME.email,recur:'None',incResume:true,incEmail:true};
+
+class Component extends DCLogic {
+  constructor(...args){
+    super(...args);
+    this._memo={};
+    this.state={theme:null,view:'dashboard',curId:'a1',wsTab:'resume',rv:'preview',apps:SEED.map(s=>buildApp(s,'A')),reminders:REM.map(r=>({...r})),approvals:APPR.map(p=>({...p})),audit:AUDIT.slice(),extra:[],toast:'',busy:null,chatInput:'',appQuery:'',appFilter:'All',cmpA:null,cmpB:null,apprTab:'pending',apprOpen:null,iqCat:'All',iqApp:'a1',rf:{...RF0},rfErr:'',emErr:'',settings:{email:ME.email,tz:'Asia/Kolkata',tpl:'orig',digest:true},ov:{connected:false,token:'',project:'Ananya Resume 2026'},cr:newCr(),profSkill:''};
+  }
+  componentWillUnmount(){ clearTimeout(this._t); clearTimeout(this._b); }
+  flash(m){ this.setState({toast:m}); clearTimeout(this._t); this._t=setTimeout(()=>this.setState({toast:''}),3600); }
+  an(a){ const k=a.jd+'|'+this.state.extra.join(','); const m=this._memo[a.id]; if(m&&m.k===k) return m.v; const v=analyzeJD(a.jd,this.state.extra); this._memo[a.id]={k,v}; return v; }
+  app(id){ return this.state.apps.find(a=>a.id===id); }
+  upApp(id,f){ this.setState(s=>({apps:s.apps.map(a=>a.id===id?f(a):a)})); }
+  openApp(id,tab){ this.setState({view:'ws',curId:id,wsTab:tab||'resume',rv:'preview',cmpA:null,cmpB:null,chatInput:'',emErr:''}); }
+  runSteps(kind,steps,appId,done){
+    this.setState({busy:{kind,steps,step:0,appId}});
+    let i=0; const tick=()=>{ i++; if(i>=steps.length){ this.setState({busy:null}); done(); return; } this.setState(s=>({busy:{...s.busy,step:i}})); this._b=setTimeout(tick,560); };
+    clearTimeout(this._b); this._b=setTimeout(tick,560);
+  }
+  addAppr(kind,appId,title,refId){
+    const ex=this.state.approvals.find(p=>p.kind===kind&&p.appId===appId&&(p.status==='pending'||p.status==='failed')&&(!refId||p.refId===refId));
+    if(ex){ this.flash('Already waiting in the Approval Center'); return false; }
+    const p={id:'p'+Math.random().toString(36).slice(2,8),appId,kind,title,refId,status:'pending',created:nowLbl()};
+    this.setState(s=>({approvals:[p,...s.approvals]})); return true;
+  }
+  sendChat(raw){
+    const text=(raw||'').trim(); const s=this.state; if(!text||s.busy) return;
+    const a=this.app(s.curId); const say=(m,delay)=>setTimeout(()=>this.upApp(a.id,x=>({...x,chat:[...x.chat,m]})),delay||420);
+    this.upApp(a.id,x=>({...x,chat:[...x.chat,{r:'user',t:text}]})); this.setState({chatInput:''});
+    const fab=fabCheck(text,s.extra);
+    if(fab){ say({r:'ai',warn:true,t:fab+(fab==='That claim'?'':' isn’t in your Master Profile')+' — so I won’t add it. CareerPilot never invents skills, experience or qualifications. If it’s real, add it to your Master Career Profile first and I’ll use it.'}); return; }
+    const op=pickOp(text);
+    if(op==='help'){ say({r:'ai',t:'I can rewrite your summary, highlight a skill area, add or remove a project, reorder skills, tighten experience bullets, cut to one page or improve keyword coverage. Which section should I change?'}); return; }
+    const v=a.versions.find(x=>x.n===a.cur); const r=OPS[op](clone(v.c),a,this,text);
+    if(!r.c){ say({r:'ai',t:r.noop}); return; }
+    const steps=['Updating LaTeX source ('+r.sec+')','Compiling PDF with latexmk','Validating the result','Saving as a new version'];
+    this.runSteps('chat',steps,a.id,()=>{
+      const cur=this.app(a.id); const n=cur.versions.length+1; const pg=pagesOf(r.c); const passed=validate({c:r.c}).filter(q=>q.pass).length;
+      const kept=n-1===1?'v1 kept':'v1–v'+(n-1)+' kept';
+      this.upApp(a.id,x=>({...x,versions:[...x.versions,{n,label:'Chat: '+(text.length>48?text.slice(0,46)+'…':text),by:'Chat',date:TODAY,c:r.c,tpl:x.tpl}],cur:n,updated:TODAY,
+        chat:[...x.chat,{r:'ai',t:r.msg,steps:['LaTeX updated · '+r.sec+' only','PDF compiled · '+pg+' page'+(pg>1?'s':''),'Validation · '+passed+'/10 passed','Saved v'+n+' · '+kept]}],
+        history:[...x.history,hist('v'+n+' created from chat: “'+text+'”')]}));
+      this.setState({rv:'preview'});
+    });
+  }
+  restore(n){ const a=this.app(this.state.curId); const src=a.versions.find(v=>v.n===n); const m=a.versions.length+1;
+    this.upApp(a.id,x=>({...x,versions:[...x.versions,{n:m,label:'Restored from v'+n,by:'Restore',date:TODAY,c:clone(src.c),tpl:x.tpl}],cur:m,history:[...x.history,hist('v'+m+' restored from v'+n+' (v'+n+' itself unchanged)')]}));
+    this.setState({rv:'preview',cmpA:null,cmpB:null}); this.flash('Restored v'+n+' as v'+m+'. All versions kept.'); }
+  genFor(mode){ const a=this.app(this.state.curId);
+    this.runSteps('gen',['Resume Generation Agent: selecting verified evidence','Writing LaTeX ('+(mode==='A'?'original template preserved':'Master Profile')+')','Compiling PDF','Resume Validation Agent: 10 checks'],a.id,()=>{
+      this.upApp(a.id,x=>{ const c=tailor(x,mode); const n=x.versions.length+1; return {...x,versions:[...x.versions,{n,label:'Tailored for '+x.title+' (Mode '+mode+')',by:'Mode '+mode,date:TODAY,c,tpl:x.tpl}],cur:n,status:x.status==='Not Started'?'Resume Generated':x.status,updated:TODAY,history:[...x.history,hist('v'+n+' generated (Mode '+mode+')')]}; });
+      this.flash('Tailored resume generated and validated'); }); }
+  approve(id){
+    const s=this.state; const it=s.approvals.find(x=>x.id===id); const a=this.app(it.appId)||{}; let apps=s.apps, rem=s.reminders, msg='';
+    if(it.kind==='email'){ apps=apps.map(x=>x.id===it.appId?{...x,email:{...x.email,status:'Sent',sentOn:fmtD(TODAY)},updated:TODAY,history:[...x.history,hist('Email to '+x.email.remail+' approved and marked sent')]}:x); msg='Approved. Email marked as sent (simulated — Gmail isn’t connected, so send it from your mail app).'; }
+    if(it.kind==='reminder'){ rem=rem.map(r=>r.id===it.refId?{...r,status:'Scheduled'}:r); msg='Approved. Reminder scheduled — you’ll get an email at the set time.'; }
+    if(it.kind==='push'){ msg='Approved. main.tex pushed to Overleaf project “'+s.ov.project+'” (simulated).'; apps=apps.map(x=>x.id===it.appId?{...x,history:[...x.history,hist('v'+x.cur+' LaTeX pushed to Overleaf (approved)')]}:x); }
+    if(it.kind==='download'){ msg='Approved. PDF download started (simulated).'; }
+    if(it.kind==='form'){ msg='Approved. Application form opened (simulated). CareerPilot never submits it for you.'; }
+    this.setState({approvals:s.approvals.map(x=>x.id===id?{...x,status:'approved'}:x),apps,reminders:rem,audit:[{t:nowLbl(),text:'Approved · '+it.title+' — '+a.company},...s.audit]});
+    this.flash(msg);
+  }
+  reject(id){ const s=this.state; const it=s.approvals.find(x=>x.id===id); const a=this.app(it.appId)||{};
+    let apps=s.apps, rem=s.reminders;
+    if(it.kind==='email') apps=apps.map(x=>x.id===it.appId?{...x,email:{...x.email,status:'Draft'}}:x);
+    if(it.kind==='reminder') rem=rem.map(r=>r.id===it.refId?{...r,status:'Not scheduled'}:r);
+    this.setState({approvals:s.approvals.map(x=>x.id===id?{...x,status:'rejected'}:x),apps,reminders:rem,audit:[{t:nowLbl(),text:'Rejected · '+it.title+' — '+a.company},...s.audit]}); this.flash('Rejected. Nothing was done.'); }
+  retry(id){ this.setState(s=>({approvals:s.approvals.map(x=>x.id===id?{...x,status:'retrying'}:x)}));
+    setTimeout(()=>{ this.setState(s=>({approvals:s.approvals.map(x=>x.id===id?{...x,status:'pending',err:''}:x)})); this.flash('Token refreshed (simulated). The push is ready for your approval.'); },1500); }
+  editAppr(id){ const it=this.state.approvals.find(x=>x.id===id);
+    if(it.kind==='reminder'){ const r=this.state.reminders.find(x=>x.id===it.refId); this.setState({view:'reminders',rf:{...RF0,...r}}); return; }
+    this.openApp(it.appId,{email:'email',push:'resume',download:'resume',form:'apply'}[it.kind]); }
+  crUp(f){ this.setState(s=>({cr:{...s.cr,...f(s.cr)}})); }
+  jdUp(id,patch){ this.crUp(c=>({err:'',jds:c.jds.map(j=>j.id===id?{...j,...patch}:j)})); }
+  dupOf(j){ if(!j.company&&!j.url) return null; return this.state.apps.find(a=>(norm(a.company)===norm(j.company)&&norm(a.title)===norm(j.title)&&j.company)||(j.url&&a.url===j.url))||null; }
+  crAnalyze(){ const c=this.state.cr; const act=c.jds.filter(j=>!j.skip);
+    if(!act.length) return this.crUp(()=>({err:'Add at least one job description.'}));
+    for(const [i,j] of act.entries()){ if(!j.company.trim()||!j.title.trim()) return this.crUp(()=>({err:'JD '+(i+1)+': company and job title are required.'})); if(j.text.trim().length<60) return this.crUp(()=>({err:'JD '+(i+1)+': paste the full job description (at least a few lines).'})); if(this.dupOf(j)&&!j.dupOk) return this.crUp(()=>({err:'JD '+(i+1)+' looks like a duplicate. Open the existing one, skip it, or confirm it’s a different opening.'})); }
+    this.crUp(()=>({step:3,err:'',analyzed:false}));
+    const steps=[]; act.forEach(j=>steps.push('Reading '+j.company+' JD',j.company+': extracting skills, experience and ATS keywords')); steps.push('Comparing with Master Career Profile','Scoring compatibility');
+    this.runSteps('analyze',steps,null,()=>this.crUp(()=>({analyzed:true})));
+  }
+  crGenerate(){ const c=this.state.cr; const act=c.jds.filter(j=>!j.skip);
+    const steps=[]; act.forEach(j=>steps.push(j.company+': generating resume (Mode '+c.mode+')',j.company+': compiling LaTeX and validating')); steps.push('Creating '+act.length+' independent workspace'+(act.length>1?'s':''));
+    this.runSteps('create',steps,null,()=>{
+      const made=act.map(j=>{ const loc=(j.text.match(/\b(Bengaluru|Bangalore|Pune|Hyderabad|Chennai|Gurugram|Mumbai|Delhi|Noida|Remote)\b/i)||['—'])[0];
+        const t=j.text.toLowerCase(); const cat=/scientist|pytorch|fine-tun/.test(t)&&!/agent/.test(t)?'ML Engineering':(/django|kafka|backend/.test(t)&&!/llm|rag|agent/.test(t)?'Backend':'GenAI / LLM');
+        const base={id:'a'+Math.random().toString(36).slice(2,8),company:j.company.trim(),title:j.title.trim(),loc,cat,focus:'this team’s products',status:'Resume Generated',added:TODAY,updated:TODAY,url:j.url||'',rec:{name:j.rname,role:'',email:j.remail},jd:j.text,gen:true,tpl:c.tpl,email:null,
+          histBase:[fmtD(TODAY)+' · Job description added ('+(j.ocr?'image · OCR':'pasted text')+')',fmtD(TODAY)+' · Analysed by Job Description Analysis Agent',fmtD(TODAY)+' · Resume generated (Mode '+c.mode+(c.tpl==='orig'?' · original template preserved':'')+')']};
+        return buildApp(base,c.mode); });
+      this.setState(s=>({apps:[...made,...s.apps],cr:{...s.cr,created:made.map(m=>m.id)}}));
+      this.flash(made.length+' workspace'+(made.length>1?'s':'')+' created');
+    });
+  }
+  rfSubmit(){ const s=this.state, f=s.rf; const a=this.app(f.appId);
+    const title=(f.title||'').trim()||(f.kind+' — '+(a?a.company:''));
+    if(!a) return this.setState({rfErr:'Choose an application.'});
+    if(!f.date||f.date<TODAY) return this.setState({rfErr:'Pick a date from today onwards.'});
+    if(!f.time) return this.setState({rfErr:'Pick a time.'});
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email)) return this.setState({rfErr:'Enter a valid notification email.'});
+    const r={...f,id:'r'+Math.random().toString(36).slice(2,8),title,status:'Awaiting approval'};
+    this.setState(st=>({reminders:[...st.reminders,r],rfErr:'',rf:{...RF0,appId:f.appId,email:st.settings.email,tz:st.settings.tz}}));
+    this.addAppr('reminder',a.id,'Reminder ready to schedule',r.id);
+    this.upApp(a.id,x=>({...x,history:[...x.history,hist('Reminder “'+title+'” sent for approval')]}));
+    this.flash('Reminder sent to the Approval Center. It’s scheduled once you approve it.');
+  }
+
+  renderVals(){
+    const s=this.state, apps=s.apps; const theme=s.theme||(this.props.dark?'dark':'light');
+    const cur=apps.find(a=>a.id===s.curId)||apps[0];
+    const go=v=>()=>this.setState({view:v});
+    const pend=s.approvals.filter(x=>['pending','failed','retrying'].includes(x.status));
+    const nav=NAV.map(([k,l,ic])=>({label:l,icon:ic,go:go(k),cur:(s.view===k||(k==='apps'&&s.view==='ws'))?'page':'false'}));
+    const TITLES={dashboard:['Dashboard','Your job search at a glance · '+fmtDW(TODAY)],apps:['My Applications',apps.length+' applications, each with its own independent workspace'],create:['Create Application','Resume → job descriptions → analysis → tailored resumes'],ws:[cur.company,cur.title+' · application workspace'],profile:['Master Career Profile','The single source of truth for every resume'],library:['Resume Library','Every version of every resume — never overwritten'],emails:['Email Drafts','Optional per application · sent only after your approval'],reminders:['Reminders','Delivered to your personal email · '+s.settings.tz],interview:['Interview Preparation','Questions grounded in the JD and your tailored resume'],analytics:['Application Analytics','Computed live from your applications'],integrations:['Integrations','What is connected, what is simulated, and the limits of each'],settings:['Settings','Notifications, timezone, templates and privacy'],approvals:['Approval Center','Every external action waits here for your explicit approval']};
+    const T=TITLES[s.view]||TITLES.dashboard;
+    const stTone=st=>({Scheduled:'info','Awaiting approval':'warn',Done:'pass','Not scheduled':'err'}[st]||'neutral');
+    const remRow=r=>{ const a=apps.find(x=>x.id===r.appId)||{company:'—'}; const d=new Date(r.date+'T00:00:00Z'); return {...r,company:a.company,mon:d.toLocaleDateString('en-GB',{month:'short',timeZone:'UTC'}).toUpperCase(),day:d.getUTCDate(),tzs:TZS[r.tz]||r.tz,utc:utcOf(r.time,r.tz),when:fmtDW(r.date)+', '+r.time+' '+(TZS[r.tz]||r.tz),date:fmtD(r.date),sbg:tone(stTone(r.status))[0],sfg:tone(stTone(r.status))[1],canDone:r.status==='Scheduled',done:()=>this.setState(st=>({reminders:st.reminders.map(x=>x.id===r.id?{...x,status:'Done'}:x)}))}; };
+    const upcoming=s.reminders.filter(r=>r.date>=TODAY&&(r.status==='Scheduled'||r.status==='Awaiting approval')).sort(byDate);
+    const emailState=a=>{ const e=a.email; if(!e||e.want==null) return 'Not decided'; if(e.want===false) return 'Not needed'; if(!e.body) return 'Not drafted'; return e.status; };
+    const emTone=st=>({Sent:'pass','Awaiting approval':'warn',Draft:'info','Not needed':'neutral','Not decided':'neutral','Not drafted':'neutral'}[st]||'neutral');
+    const row=a=>{ const an=this.an(a); const nr=s.reminders.filter(r=>r.appId===a.id&&r.status!=='Done'&&r.date>=TODAY).sort(byDate)[0];
+      return {company:a.company,title:a.title,cat:a.cat,loc:a.loc,status:a.status,scol:SCOL[a.status],score:an.score+'%',ver:'v'+a.cur,verSub:a.versions.length>1?a.versions.length+' versions':'original only',email:emailState(a),next:nr?fmtD(nr.date)+' · '+nr.title:'—',updated:fmtD(a.updated||a.added),open:()=>this.openApp(a.id,a.versions.length>1?'resume':'analysis')}; };
+    const resumesGen=apps.reduce((n,a)=>n+a.versions.filter(v=>v.by!=='Import').length,0);
+    const emPrep=apps.filter(a=>a.email&&a.email.want&&a.email.body).length, emSent=apps.filter(a=>a.email&&a.email.status==='Sent').length;
+    const interviews=apps.filter(a=>['Interview Scheduled','Selected'].includes(a.status)).length;
+    const submitted=apps.filter(a=>SUBMITTED.includes(a.status)).length;
+    const stats=[{label:'Total applications',value:apps.length,sub:submitted+' submitted'},{label:'Resumes generated',value:resumesGen,sub:'tailored versions'},{label:'Emails prepared / sent',value:emPrep+' / '+emSent,sub:'optional per job'},{label:'Pending actions',value:pend.length,sub:'awaiting your approval'},{label:'Upcoming reminders',value:upcoming.length,sub:upcoming[0]?'next: '+fmtD(upcoming[0].date)+', '+upcoming[0].time:'none scheduled'},{label:'Interview opportunities',value:interviews,sub:'scheduled or selected'}];
+    const dist=STATUSES.map(st=>{ const n=apps.filter(a=>a.status===st).length; return {label:st,count:n,col:SCOL[st],pct:apps.length?(n/apps.length*100).toFixed(2):0,fg:n?'var(--tx)':'var(--mu)'}; });
+    const quick=[['Create New Application','M12 5v14M5 12h14',()=>this.setState({view:'create',cr:newCr()})],['Upload Resume','M12 16V4M7 9l5-5 5 5M4 20h16',()=>this.setState({view:'create',cr:newCr()})],['Add Job Description','M6 3h9l5 5v13H6zM15 3v5h5',()=>this.setState({view:'create',cr:{...newCr(),step:2,resSrc:'template',parsed:true,fileName:'Ananya_Rao_Resume.tex'}})],['View Applications','M3 7h18v13H3zM8 7V4h8v3',go('apps')],['View Reminders','M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4',go('reminders')]].map(([label,icon,g],i)=>({label,icon,go:g,cls:i===0?'btn bp':'btn'}));
+    const apTone=st=>({pending:'warn',failed:'err',retrying:'info',approved:'pass',rejected:'neutral'}[st]);
+    const apLines=(x,a)=>{ const e=a.email||{}; const v=(a.versions||[]).find(q=>q.n===a.cur);
+      if(x.kind==='email') return ['To: '+(e.rname?e.rname+' <'+e.remail+'>':(e.remail||'—')),'Subject: '+(e.subject||''),(e.body||''),'Gmail isn’t connected: approving marks it sent here and you send it from your mail app.'];
+      if(x.kind==='push') return ['Overleaf project: '+s.ov.project,'File: main.tex from v'+a.cur+' ('+fileOf(a,a.cur).replace('.pdf','.tex')+')','Overleaf compiles it in its own editor; CareerPilot keeps its own validated PDF.'];
+      if(x.kind==='download') return [fileOf(a,a.cur)+' · '+pagesOf(v.c)+' page(s)','Validation: '+validate(v).filter(q=>q.pass).length+'/10 passed','LaTeX source included as .tex'];
+      if(x.kind==='reminder'){ const r=s.reminders.find(q=>q.id===x.refId)||{}; return [r.title||'',fmtDW(r.date)+', '+r.time+' '+(TZS[r.tz]||r.tz),'Notify: '+r.email,'Repeat: '+r.recur]; }
+      if(x.kind==='form'){ const items=checkItems(a); const done=items.filter((_,i)=>a.check[i]).length; return ['Open: '+a.url,'Checklist: '+done+'/'+items.length+' ready','Attach: '+fileOf(a,a.cur),'CareerPilot opens the form only. You review and submit it yourself.']; }
+      return []; };
+    const apSummary=(x,a)=>{ const e=a.email||{}; if(x.kind==='email') return 'To '+(e.remail||'—')+' · “'+(e.subject||'')+'”'; if(x.kind==='push') return 'main.tex v'+a.cur+' → '+s.ov.project; if(x.kind==='download') return fileOf(a,a.cur)+' + .tex source'; if(x.kind==='reminder'){ const r=s.reminders.find(q=>q.id===x.refId)||{}; return (r.title||'')+' · '+fmtD(r.date)+', '+r.time; } if(x.kind==='form') return a.url; return ''; };
+    const checkItems=a=>['Tailored resume attached — '+fileOf(a,a.cur),'Contact details and LinkedIn URL','Current and expected CTC','Notice period','Work authorization and location preference','Portfolio / GitHub links',a.email&&a.email.want?'Recruiter email approved':'Cover note (optional)'];
+    const apprAll=s.approvals.map(x=>{ const a=apps.find(q=>q.id===x.appId)||{company:'—',title:'',email:null,versions:[],check:{}}; return {...x,err:x.err||'',company:a.company,jtitle:a.title,kindLbl:KIND_LBL[x.kind],icon:KIND_IC[x.kind],summary:apSummary(x,a),lines:apLines(x,a).filter(Boolean).map(t=>({t})),open:s.apprOpen===x.id,canAct:x.status==='pending',isFailed:x.status==='failed',isRetrying:x.status==='retrying',stl:{pending:'Awaiting approval',failed:'Failed',retrying:'Retrying',approved:'Approved',rejected:'Rejected'}[x.status],sbg:tone(apTone(x.status))[0],sfg:tone(apTone(x.status))[1],approve:()=>this.approve(x.id),reject:()=>this.reject(x.id),retry:()=>this.retry(x.id),edit:()=>this.editAppr(x.id),toggle:()=>this.setState({apprOpen:s.apprOpen===x.id?null:x.id}),detLbl:s.apprOpen===x.id?'Hide details':'View details'}; });
+    const apprRows=s.apprTab==='pending'?apprAll.filter(x=>['pending','failed','retrying'].includes(x.status)):apprAll;
+    const bz=s.busy; const bzSteps=bz?bz.steps.map((t,i)=>({t,done:i<bz.step,run:i===bz.step,todo:i>bz.step,col:i<=bz.step?'var(--tx)':'var(--mu)'})):[];
+
+    // workspace
+    const a=cur; const an=this.an(a); const v=a.versions.find(x=>x.n===a.cur)||a.versions[a.versions.length-1]; const prev=a.versions.find(x=>x.n===a.cur-1);
+    const changed=k=>!!prev&&v.by!=='Import'&&JSON.stringify(prev.c[k])!==JSON.stringify(v.c[k]);
+    const HL='background:#fff3bf;box-shadow:0 0 0 6px #fff3bf;border-radius:2px';
+    const txt=resumeText(v.c); const kwAll=[...an.req,...an.pref]; const kwHit=kwAll.filter(r=>reOf(r.name).test(txt)).length;
+    const vals=validate(v); const vPass=vals.filter(q=>q.pass).length; const pg=pagesOf(v.c); const tpl=a.tpl||'orig';
+    const res={n:v.n,label:v.label,summary:v.c.summary,skills:v.c.skills.map(x=>({k:x[0],v:x[1]})),exp:v.c.exp.map(j=>({r:j.r,o:j.o,d:j.d,b:j.b.map(t=>({t}))})),projects:v.c.projects.map(id=>PROJ[id]),
+      font:tpl==='orig'?"'Source Serif 4',Georgia,serif":'Inter,Arial,sans-serif',fs:tpl==='compact'?'11.5px':'12.5px',align:tpl==='orig'?'center':'left',
+      sumHl:changed('summary')?HL:'',skHl:changed('skills')?HL:'',expHl:changed('exp')?HL:'',prjHl:changed('projects')?HL:'',
+      hasHl:['summary','skills','exp','projects'].some(changed),pagesTxt:pg+' page'+(pg>1?'s':''),pgBg:tone(pg>1?'warn':'pass')[0],pgFg:tone(pg>1?'warn':'pass')[1],
+      valTxt:vPass+'/10 checks passed',valBg:tone(vPass===10?'pass':'warn')[0],valFg:tone(vPass===10?'pass':'warn')[1],kwPct:kwAll.length?Math.round(kwHit/kwAll.length*100):100,
+      tex:toTex(v.c,tpl,v),tplLbl:tpl==='orig'?'Original template (preserved)':tpl==='classic'?'ATS Classic':'ATS Compact',recovered:!!v.recovered,twoPages:pg>1};
+    const stl={v:'Verified',p:'Partial',m:'Missing'}, stt={v:'pass',p:'warn',m:'err'};
+    const skRow=r=>({name:r.name,ev:r.ev,stl:stl[r.st],bg:tone(stt[r.st])[0],fg:tone(stt[r.st])[1]});
+    const anV={score:an.score,band:an.score>=80?'strong match':an.score>=65?'good match with gaps':an.score>=45?'partial match':'weak match',
+      sumTxt:an.rv+' of '+an.req.length+' required skills verified'+(an.rp?', '+an.rp+' partial':'')+'; '+an.pv+' of '+an.pref.length+' preferred verified.',
+      req:an.req.map(skRow),pref:an.pref.map(skRow),hasPref:an.pref.length>0,strategy:an.strategy,gaps:an.gaps.map(skRow),noGaps:!an.gaps.length,
+      resp:an.resp.map(t=>({t})),kw:kwAll.map(r=>{ const on=reOf(r.name).test(txt); return {name:r.name,bg:on?'var(--acs)':'var(--sf2)',fg:on?'var(--ac)':'var(--mu)'}; }),
+      parts:[{k:'Required skills',v:an.rv+(an.rp?' + '+an.rp+' partial':'')+' / '+an.req.length},{k:'Preferred skills',v:an.pv+' / '+an.pref.length},{k:'Experience',v:an.yrs?an.yrs+'+ yrs asked · you have 5.4':'not specified'},{k:'Education',v:an.edu.ok?'meets':'below ask'}],
+      expRows:[{k:'Total experience',v:an.yrs?(an.expOk?'5.4 yrs ≥ '+an.yrs+' yrs':'5.4 yrs < '+an.yrs+' yrs'):'5.4 yrs (none stated)',fg:an.expOk?'var(--ok)':'var(--er)'},
+        {k:'Fintrack Labs (3.5 yrs)',v:an.req.concat(an.pref).filter(r=>r.st==='v'&&/Fintrack/.test(r.ev)).length+' requirements backed',fg:'var(--tx)'},
+        {k:'Datanest Solutions (1.9 yrs)',v:an.req.concat(an.pref).filter(r=>r.st==='v'&&/Datanest/.test(r.ev)).length+' requirements backed',fg:'var(--tx)'},
+        {k:'Projects',v:an.req.concat(an.pref).filter(r=>/DocPilot|MedQuery/.test(r.ev)).length+' requirements backed',fg:'var(--tx)'},
+        {k:'Education',v:an.edu.txt,fg:an.edu.ok?'var(--ok)':'var(--er)'},
+        {k:'Location',v:(an.locs.join(', ')||'Not stated')+(an.locOk?' · fits Bengaluru':' · relocation needed'),fg:an.locOk?'var(--ok)':'var(--wa)'}]};
+    const host=(a.url||'').replace(/^https?:\/\//,'').split('/')[0];
+    const ws={title:a.title,company:a.company,loc:a.loc,added:fmtD(a.added),url:a.url||'#',status:a.status,score:an.score,jd:a.jd,tpl,noTailored:a.versions.length<2&&a.versions[0].by==='Import',hasTailored:!(a.versions.length<2&&a.versions[0].by==='Import'),
+      overview:(a.jd.split('\n')[1]||'').trim()||'From your job description.',
+      recRows:[{k:'Career page',v:host||'Not provided',fg:'var(--tx)'},{k:'Recruiter',v:a.rec.name||'Not provided',fg:a.rec.name?'var(--tx)':'var(--mu)'},{k:'Designation',v:a.rec.role||'Not found publicly',fg:a.rec.role?'var(--tx)':'var(--mu)'},{k:'Contact',v:a.rec.email||'Not provided — never guessed',fg:a.rec.email?'var(--tx)':'var(--mu)'}]};
+    const wsTabs=[['analysis','JD analysis'],['resume','Resume'],['email','Email'],['apply','Application form'],['reminders','Reminders'],['interview','Interview prep'],['history','History']].map(([k,l])=>({label:l,sel:s.wsTab===k,go:()=>this.setState({wsTab:k})}));
+    const wt={}; ['analysis','resume','email','apply','reminders','interview','history'].forEach(k=>wt[k]=s.wsTab===k);
+    const rvTabs=[['preview','Preview'],['latex','LaTeX source'],['compare','Compare versions'],['validation','Validation']].map(([k,l])=>({label:l,sel:s.rv===k,go:()=>this.setState({rv:k}),bg:s.rv===k?'var(--sf)':'transparent',fg:s.rv===k?'var(--tx)':'var(--mu)'}));
+    const rv={}; ['preview','latex','compare','validation'].forEach(k=>rv[k]=s.rv===k);
+    const A=s.cmpA||(a.cur>1?a.cur-1:1), B=s.cmpB||a.cur; const vA=a.versions.find(x=>x.n===A)||v, vB=a.versions.find(x=>x.n===B)||v;
+    const SECS=[['Summary',c=>[c.summary]],['Technical Skills',c=>c.skills.map(x=>x[0]+': '+x[1])],['Experience',c=>c.exp.reduce((acc,j)=>acc.concat([j.r+', '+j.o],j.b.map(b=>'• '+b)),[])],['Projects',c=>c.projects.map(id=>'• '+PROJ[id].n)]];
+    const diffRows=[]; const same=[];
+    SECS.forEach(([name,f])=>{ const la=f(vA.c), lb=f(vB.c); if(JSON.stringify(la)===JSON.stringify(lb)){ same.push(name); return; }
+      const lines=[]; la.forEach(l=>{ if(!lb.includes(l)) lines.push({t:l,mark:'−',bg:'var(--ers)',deco:'line-through',mc:'var(--er)',fg:'var(--mu)'}); });
+      lb.forEach(l=>lines.push(la.includes(l)?{t:l,mark:' ',bg:'transparent',deco:'none',mc:'var(--mu)',fg:'var(--mu)'}:{t:l,mark:'+',bg:'var(--oks)',deco:'none',mc:'var(--ok)',fg:'var(--tx)'}));
+      diffRows.push({name,lines}); });
+    const optSt=sel=>sel?'background:var(--acs);border-color:var(--ac);color:var(--ac)':'';
+    const cmp={aOpts:a.versions.map(x=>({lbl:'v'+x.n,sel:x.n===A,st:optSt(x.n===A),pick:()=>this.setState({cmpA:x.n,cmpB:B})})),bOpts:a.versions.map(x=>({lbl:'v'+x.n,sel:x.n===B,st:optSt(x.n===B),pick:()=>this.setState({cmpB:x.n,cmpA:A})})),
+      rows:diffRows,summary:A===B?'Pick two different versions to compare.':(diffRows.length?'v'+A+' → v'+B+': '+diffRows.length+' section'+(diffRows.length>1?'s':'')+' changed'+(same.length?' · unchanged: '+same.join(', '):'')+' · Education and Certifications are fixed.':'No content differences between v'+A+' and v'+B+'.'),
+      canRestore:A!==a.cur,aLbl:'v'+A,restore:()=>this.restore(A)};
+    const chat=a.chat.map(m=>({t:m.t,just:m.r==='user'?'flex-end':'flex-start',bg:m.r==='user'?'var(--acs)':(m.warn?'var(--was)':'var(--sf2)'),fg:'var(--tx)',bd:m.warn?'var(--wa)':'transparent',hasSteps:!!(m.steps&&m.steps.length),steps:(m.steps||[]).map(t=>({t}))}));
+    const versions=a.versions.slice().reverse().map(x=>({n:x.n,lbl:x.label,date:fmtD(x.date),by:x.by,pages:pagesOf(x.c)+'p',isCur:x.n===a.cur,notCur:x.n!==a.cur,bg:x.n===a.cur?'var(--acs)':'var(--sf2)',fg:x.n===a.cur?'var(--ac)':'var(--tx)',restore:()=>this.restore(x.n),compare:()=>this.setState({rv:'compare',cmpA:x.n,cmpB:a.cur})}));
+    const e=a.email; const eSt=e&&e.want?(e.body?e.status:'Not drafted'):'';
+    const em={undecided:!e||e.want==null,declined:!!e&&e.want===false,wanted:!!e&&e.want===true,noDraft:!!e&&e.want===true&&!e.body,hasDraft:!!e&&e.want===true&&!!e.body,
+      rname:e&&e.rname||'',remail:e&&e.remail||'',type:e&&e.type||'Recruiter',subject:e&&e.subject||'',body:e&&e.body||'',status:eSt,sbg:tone(emTone(eSt))[0],sfg:tone(emTone(eSt))[1],
+      locked:!!e&&(e.status==='Awaiting approval'||e.status==='Sent'),canSubmit:!!e&&e.status!=='Awaiting approval'&&e.status!=='Sent',awaiting:!!e&&e.status==='Awaiting approval',sent:!!e&&e.status==='Sent',sentOn:e&&e.sentOn||'',
+      words:e&&e.body?e.body.split(/\s+/).filter(Boolean).length:0,hasErr:!!s.emErr,err:s.emErr};
+    const emSet=k=>ev=>{ const val=ev.target.value; this.upApp(a.id,x=>({...x,email:{...x.email,[k]:val}})); this.setState({emErr:''}); };
+    const items=checkItems(a); const apDone=items.filter((_,i)=>a.check[i]).length;
+    const ap={items:items.map((t,i)=>({t,done:!!a.check[i],toggle:()=>this.upApp(a.id,x=>({...x,check:{...x.check,[i]:!x.check[i]}}))})),done:apDone,total:items.length,pct:Math.round(apDone/items.length*100),file:fileOf(a,a.cur),fileSub:'v'+a.cur+' · '+pagesOf(v.c)+' page(s) · '+vPass+'/10 checks passed'};
+    const iqView=(app,head)=>{ const vv=app.versions.find(x=>x.n===app.cur); const qs=iqFor(app,vv.c); const filt=s.iqCat==='All'?qs:qs.filter(q=>q.cat===s.iqCat);
+      return {head,sub:'Based on the JD and resume v'+app.cur+' · '+qs.length+' questions',notGen:!app.iq,isGen:app.iq,gen:()=>this.runSteps('iq',['Interview Preparation Agent: reading JD requirements','Reading tailored resume v'+app.cur,'Drafting questions by category'],app.id,()=>this.upApp(app.id,x=>({...x,iq:true,history:[...x.history,hist('Interview questions generated')]}))),
+        cats:IQ_CATS.map(c=>({label:c,sel:s.iqCat===c,st:optSt(s.iqCat===c),pick:()=>this.setState({iqCat:c})})),qs:filt}; };
+    const iqApp=apps.find(x=>x.id===s.iqApp)||apps[0];
+    const wsRem=s.reminders.filter(r=>r.appId===a.id).sort(byDate).map(remRow);
+
+    // create
+    const c=s.cr; const act=c.jds.filter(j=>!j.skip);
+    const RES_OPTS=[['pdf','PDF resume','Upload a .pdf — text is extracted'],['tex','LaTeX .tex file','Template preserved exactly'],['zip','Overleaf project ZIP','Source + assets from Overleaf'],['template','Existing template','Ananya_Rao_Resume.tex from your library'],['profile','Master Profile only','No upload — Mode B generation']];
+    const pickRes=k=>()=>{ if(k==='template') this.crUp(()=>({resSrc:k,fileName:'Ananya_Rao_Resume.tex',parsed:true,parsing:false,mode:'A'})); else if(k==='profile') this.crUp(()=>({resSrc:k,fileName:'',parsed:true,parsing:false,mode:'B'})); else this.crUp(()=>({resSrc:k,fileName:'',parsed:false,parsing:false,mode:'A'})); };
+    const needsFile=['pdf','tex','zip'].includes(c.resSrc)&&!c.parsed&&!c.parsing;
+    const crV={needsFile,fileLbl:{pdf:'Choose a PDF resume',tex:'Choose a .tex file',zip:'Choose an Overleaf project .zip'}[c.resSrc]||'',accept:{pdf:'.pdf,application/pdf',tex:'.tex',zip:'.zip'}[c.resSrc]||'',parsing:c.parsing,parsed:c.parsed,fileName:c.fileName,
+      parsedTitle:c.resSrc==='profile'?'Using your Master Career Profile':'Parsed '+c.fileName,
+      parsedSub:c.resSrc==='profile'?'Mode B will select relevant experience, projects and skills for each job.':c.resSrc==='pdf'?'6 sections · 14 bullets · 4 projects found. A LaTeX version will be created from it; the PDF stays as your original.':'6 sections · 14 bullets · 4 projects found · custom article template detected and will be preserved.',
+      cantNext1:!c.parsed,hasErr:!!c.err,err:c.err,analyzeLbl:'Analyze '+act.length+' job description'+(act.length===1?'':'s'),showResults:c.analyzed,notCreated:!c.created.length,isCreated:!!c.created.length,
+      tpl:c.tpl,count:act.length,names:act.map(j=>j.company||'Untitled').join(', ')};
+    const crSteps=[['Resume','PDF, .tex, ZIP or profile'],['Job descriptions','Text or image · one or many'],['Analysis','Skills, gaps, compatibility'],['Generate','Tailored resume per job']].map(([label,sub],i)=>{ const n=i+1; const done=c.step>n||(n===4&&c.created.length>0); const isCur=c.step===n; const locked=n>c.step&&!(n===3&&c.analyzed);
+      return {label,sub,mark:done?'✓':String(n),cur:isCur?'step':'false',locked,bd:isCur?'var(--ac)':'var(--bd)',bg:isCur?'var(--acs)':'var(--sf)',dotBg:done?'var(--ok)':isCur?'var(--ac)':'var(--sf2)',dotFg:done||isCur?'var(--onac)':'var(--mu)',go:()=>{ if(!locked&&!s.busy) this.crUp(()=>({step:n})); }}; });
+    const crJds=c.jds.map((j,i)=>{ const d=this.dupOf(j); const up=k=>ev=>this.jdUp(j.id,{[k]:ev.target.value});
+      return {num:i+1,only:c.jds.length===1,company:j.company,title:j.title,url:j.url,rname:j.rname,remail:j.remail,text:j.text,img:j.img,skipped:j.skip,active:!j.skip,isText:j.mode==='text',isImg:j.mode==='img',ocrDone:j.ocr,
+        textBtn:optSt(j.mode==='text'),imgBtn:optSt(j.mode==='img'),hasDup:!!d&&!j.dupOk&&!j.skip,dupTxt:d?'You already have '+d.company+' — '+d.title+' ('+d.status+', added '+fmtD(d.added)+'). Processing it again would create a second workspace.':'',
+        setCompany:up('company'),setTitle:up('title'),setUrl:up('url'),setRname:up('rname'),setRemail:up('remail'),setText:up('text'),
+        modeText:()=>this.jdUp(j.id,{mode:'text'}),modeImg:()=>this.jdUp(j.id,{mode:'img'}),
+        onImg:ev=>{ const f=ev.target.files&&ev.target.files[0]; if(!f) return; this.jdUp(j.id,{img:f.name,ocr:true,text:OCR_TEXT,company:j.company||'Vireo Insurance',title:j.title||'GenAI Developer'}); },
+        remove:()=>this.crUp(cc=>({jds:cc.jds.filter(x=>x.id!==j.id)})),openDup:()=>d&&this.openApp(d.id,'analysis'),skip:()=>this.jdUp(j.id,{skip:true}),unskip:()=>this.jdUp(j.id,{skip:false}),dupOk:()=>this.jdUp(j.id,{dupOk:true})}; });
+    const crResults=c.analyzed?act.map(j=>{ const r=analyzeJD(j.text,s.extra); return {company:j.company,title:j.title,loc:r.locs.join(', ')||'—',score:r.score,v:r.v,p:r.p,m:r.mm,exp:r.yrs?(r.expOk?'5.4 yrs meets '+r.yrs+'+':'5.4 yrs below '+r.yrs+'+'):'not specified',gaps:r.gaps.map(g=>g.name).join(', ')||'none',strategy:r.strategy}; }):[];
+    const modeOpts=[['A','Mode A · Tailor existing resume','Keeps your resume’s structure and LaTeX design; rewrites content to fit each JD.'],['B','Mode B · Build from Master Profile','Selects the most relevant experience, projects and skills from your profile.']].map(([k,label,sub])=>({label,sub,sel:c.mode===k,off:k==='A'&&c.resSrc==='profile',bd:c.mode===k?'var(--ac)':'var(--bd)',bg:c.mode===k?'var(--acs)':'var(--sf)',pick:()=>this.crUp(()=>({mode:k}))}));
+    const crCreated=c.created.map(id=>{ const x=apps.find(q=>q.id===id); return x?{company:x.company,title:x.title,sub:'v'+x.cur+' · '+this.an(x).score+'% profile match · '+pagesOf(x.versions[x.versions.length-1].c)+' page(s)',open:()=>this.openApp(x.id,'resume')}:null; }).filter(Boolean);
+
+    // reminders form
+    const f=s.rf; const fa=apps.find(x=>x.id===f.appId)||apps[0]; const fe=fa.email||{};
+    const pvLines=[{k:'Application',v:fa.company+' — '+fa.title},{k:'When',v:fmtDW(f.date)+', '+f.time+' '+(TZS[f.tz]||f.tz)+' ('+utcOf(f.time,f.tz)+')'+(f.recur!=='None'?' · repeats '+f.recur.toLowerCase():'')}];
+    if(f.incResume) pvLines.push({k:'Resume',v:fileOf(fa,fa.cur)+' (v'+fa.cur+')'});
+    if(f.incEmail){ pvLines.push({k:'Email draft',v:fe.want&&fe.body?'“'+fe.subject+'” · '+fe.status:'No draft for this application'}); pvLines.push({k:'Recruiter',v:fa.rec.name||fa.rec.email?(fa.rec.name||'')+(fa.rec.email?' <'+fa.rec.email+'>':''):'Not provided'}); }
+    pvLines.push({k:'Apply link',v:fa.url||'—'});
+    const rfSet=k=>ev=>{ const val=ev.target.type==='checkbox'?ev.target.checked:ev.target.value; this.setState(st=>({rf:{...st.rf,[k]:val},rfErr:''})); };
+
+    // analytics
+    const bars=(list,col)=>{ const mx=Math.max(1,...list.map(x=>x[1])); return list.map(([label,n,cc])=>({label,v:n,w:(n/mx*100).toFixed(1),col:cc||col})); };
+    const cats={}; apps.forEach(x=>cats[x.cat]=(cats[x.cat]||0)+1);
+    const fu=apps.filter(x=>x.status==='Follow-up Required').length+s.reminders.filter(r=>r.kind==='Follow up with recruiter'&&r.status==='Scheduled').length;
+    const resp=apps.filter(x=>['Interview Scheduled','Selected','Rejected'].includes(x.status)).length;
+
+    // overleaf
+    const ovc=s.ov.connected;
+    const ovSteps=[['1','Connect account','Git authentication token from Overleaf',ovc?'Done':'To do'],['2','Select project',ovc?s.ov.project:'Choose an existing project',ovc?'Done':'Waiting'],['3','Push LaTeX','Sends main.tex after your approval',ovc?'Ready':'Waiting'],['4','Compile in Overleaf','Overleaf compiles in its editor; no PDF via Git','Limited'],['5','Preview & download','From CareerPilot’s backend compile','Available']].map(([n,t,d,st])=>({n,t,d,state:st,bg:st==='Done'?'var(--oks)':st==='Limited'?'var(--was)':'var(--sf)',fg:st==='Done'?'var(--ok)':st==='Limited'?'var(--wa)':'var(--mu)'}));
+    const INTG=[['Backend LaTeX compiler','Simulated','info','Compiles every version with latexmk (TeX Live) in a sandboxed worker, then validates the PDF.','Celery worker with TeX Live; ~2 s per compile','Prototype shows illustrative results; no real PDF is produced here.'],
+      ['Gmail','Future','neutral','Create drafts in your Gmail and send approved emails.','Google OAuth consent for draft and send scopes','Not connected. Approving an email marks it sent here; you send it yourself.'],
+      ['Email notifications','Simulated','info','Sends reminder emails to your personal address with application details, resume and draft.','Transactional email provider and a verified sender','Preview only — no emails are delivered from this prototype.'],
+      ['Image JD extraction (OCR)','Simulated','info','Reads screenshots of job descriptions into editable text.','OCR service (e.g. Tesseract) in a worker','Sample text is inserted here; always review extracted text.'],
+      ['Recruiter & company research','Simulated','info','Summarises public company and job pages you link.','Public web fetch with source links','Shows only what you provide or what is public. Never guesses contact details.']].map(([name,status,tn,what,needs,limits])=>({name,status,what,needs,limits,sbg:tone(tn)[0],sfg:tone(tn)[1]}));
+
+    return {
+      theme,isDark:theme==='dark',isLight:theme!=='dark',themeLabel:theme==='dark'?'Switch to light mode':'Switch to dark mode',themeShort:theme==='dark'?'Light':'Dark',
+      lightSt:optSt(theme!=='dark'),darkSt:optSt(theme==='dark'),setLight:()=>this.setState({theme:'light'}),setDark:()=>this.setState({theme:'dark'}),
+      toggleTheme:()=>this.setState({theme:theme==='dark'?'light':'dark'}),
+      nav,apprCur:s.view==='approvals'?'page':'false',pendingCount:pend.length,goApprovals:go('approvals'),goCreate:()=>this.setState({view:'create',cr:s.cr.created.length?newCr():s.cr}),goApps:go('apps'),goReminders:go('reminders'),
+      pageTitle:T[0],pageSub:T[1],toast:s.toast,hasToast:!!s.toast,settings:s.settings,
+      vDash:s.view==='dashboard',vApps:s.view==='apps',vCreate:s.view==='create',vWs:s.view==='ws',vProfile:s.view==='profile',vLib:s.view==='library',vEmails:s.view==='emails',vRem:s.view==='reminders',vInt:s.view==='interview',vAna:s.view==='analytics',vIntg:s.view==='integrations',vSet:s.view==='settings',vAppr:s.view==='approvals',
+      stats,dist,distBar:dist.filter(d=>d.count>0),distLabel:dist.filter(d=>d.count).map(d=>d.label+': '+d.count).join(', '),totalApps:apps.length,quick,
+      recent:apps.slice().sort((x,y)=>(y.updated||'').localeCompare(x.updated||'')).slice(0,5).map(row),
+      upRem:upcoming.slice(0,4).map(remRow),pendPrev:apprAll.filter(x=>['pending','failed','retrying'].includes(x.status)).slice(0,3),noPending:!pend.length,
+      appQuery:s.appQuery,appFilter:s.appFilter,setAppQuery:ev=>this.setState({appQuery:ev.target.value}),setAppFilter:ev=>this.setState({appFilter:ev.target.value}),clearAppFilters:()=>this.setState({appQuery:'',appFilter:'All'}),
+      appRows:apps.filter(x=>(s.appFilter==='All'||x.status===s.appFilter)&&(!s.appQuery||(x.company+' '+x.title).toLowerCase().includes(s.appQuery.toLowerCase()))).map(row),
+      noApps:!apps.some(x=>(s.appFilter==='All'||x.status===s.appFilter)&&(!s.appQuery||(x.company+' '+x.title).toLowerCase().includes(s.appQuery.toLowerCase()))),
+      // create
+      cr:crV,cr1:c.step===1,cr2:c.step===2,cr3:c.step===3,cr4:c.step===4,crSteps,crJds,crResults,modeOpts,crCreated,
+      resOpts:RES_OPTS.map(([k,label,sub])=>({label,sub,sel:c.resSrc===k,bd:c.resSrc===k?'var(--ac)':'var(--bd)',bg:c.resSrc===k?'var(--acs)':'var(--sf)',pick:pickRes(k)})),
+      crFile:ev=>{ const fl=ev.target.files&&ev.target.files[0]; if(!fl) return; this.crUp(()=>({fileName:fl.name,parsing:true})); setTimeout(()=>this.crUp(()=>({parsing:false,parsed:true})),1300); },
+      crNext:()=>this.crUp(cc=>({step:Math.min(4,cc.step+1)})),crBack:()=>{ if(!s.busy) this.crUp(cc=>({step:Math.max(1,cc.step-1),err:''})); },
+      crAddJd:()=>this.crUp(cc=>({jds:[...cc.jds,newJd()]})),
+      crSamples:()=>this.crUp(cc=>({err:'',jds:[...cc.jds.filter(j=>j.company||j.text),...SAMPLE_JDS.map(x=>({...newJd(),...x}))]})),
+      crAnalyze:()=>this.crAnalyze(),crGenerate:()=>{ if(!s.busy) this.crGenerate(); },crTpl:ev=>this.crUp(()=>({tpl:ev.target.value})),crReset:()=>this.setState({cr:newCr()}),
+      crBusy:!!bz&&(bz.kind==='analyze'||bz.kind==='create'),bzSteps,
+      // workspace
+      ws,wsTabs,wt,an:anV,res,rvTabs,rv,cmp,valRows:vals,chat,versions,em,ap,
+      chips:CHIPS.map(t=>({t,go:()=>this.sendChat(t)})),chatInput:s.chatInput,setChatInput:ev=>this.setState({chatInput:ev.target.value}),
+      chatSubmit:ev=>{ ev.preventDefault(); this.sendChat(this.state.chatInput); },chatLocked:!!bz,chatBusy:!!bz&&bz.kind==='chat'&&bz.appId===a.id,
+      wsBusy:!!bz&&(bz.kind==='gen'||bz.kind==='val')&&bz.appId===a.id,iqBusy:!!bz&&bz.kind==='iq',
+      setStatus:ev=>{ const val=ev.target.value; this.upApp(a.id,x=>({...x,status:val,updated:TODAY,history:[...x.history,hist('Status → '+val)]})); this.flash('Status updated to '+val); },
+      setTpl:ev=>{ const val=ev.target.value; this.upApp(a.id,x=>({...x,tpl:val,history:[...x.history,hist('Template switched to '+(val==='orig'?'original (preserved)':val==='classic'?'ATS Classic':'ATS Compact'))]})); },
+      setUrl:ev=>{ const val=ev.target.value; this.upApp(a.id,x=>({...x,url:val})); },
+      genA:()=>this.genFor('A'),genB:()=>this.genFor('B'),
+      revalidate:()=>this.runSteps('val',['Compiling LaTeX','Extracting PDF text','Checking links, dates and overflow','Tracing every claim to your Master Profile'],a.id,()=>this.flash('Validation re-run: '+vPass+'/10 passed')),
+      askOnePage:()=>this.sendChat('Make my resume one page'),
+      dlPdf:()=>{ if(this.addAppr('download',a.id,'Resume ready for download')) this.flash('Download sent to the Approval Center for your review'); },
+      dlTex:()=>{ try{ const blob=new Blob([res.tex],{type:'application/x-tex'}); const u=URL.createObjectURL(blob); const el=document.createElement('a'); el.href=u; el.download=fileOf(a,a.cur).replace('.pdf','.tex'); document.body.appendChild(el); el.click(); el.remove(); setTimeout(()=>URL.revokeObjectURL(u),2000); this.flash('Saved '+el.download); }catch(err){ this.flash('Downloads are blocked here — copy the source from the LaTeX tab.'); } },
+      pushOverleaf:()=>{ if(this.addAppr('push',a.id,'LaTeX ready to push to Overleaf')) this.flash('Overleaf push sent to the Approval Center'+(s.ov.connected?'':' — connect Overleaf in Integrations first')); },
+      emYes:()=>this.upApp(a.id,x=>({...x,email:{want:true,type:'Recruiter',rname:x.rec.name,remail:x.rec.email,subject:'',body:'',status:'Draft'}})),
+      emNo:()=>{ this.upApp(a.id,x=>({...x,email:{want:false},history:[...x.history,hist('You chose: no recruiter email')]})); this.setState(st=>({approvals:st.approvals.map(p=>p.appId===a.id&&p.kind==='email'&&p.status==='pending'?{...p,status:'rejected'}:p)})); },
+      emReset:()=>this.upApp(a.id,x=>({...x,email:null})),
+      emRname:emSet('rname'),emRemail:emSet('remail'),emType:emSet('type'),emSubj:emSet('subject'),emBody:emSet('body'),
+      emGen:()=>this.upApp(a.id,x=>{ const d=makeEmail(x,x.email.type,x.email.rname); return {...x,email:{...x.email,...d,status:'Draft'},history:[...x.history,hist('Email draft generated ('+x.email.type+')')]}; }),
+      emSubmit:()=>{ const ee=this.app(a.id).email; if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(ee.remail||'')) return this.setState({emErr:'Add a valid recipient email before sending for approval.'}); if(this.addAppr('email',a.id,'Email draft ready to send')){ this.upApp(a.id,x=>({...x,email:{...x.email,status:'Awaiting approval'},history:[...x.history,hist('Email draft sent for approval')]})); this.flash('Draft is waiting in the Approval Center. Nothing has been sent.'); } },
+      emWithdraw:()=>{ this.upApp(a.id,x=>({...x,email:{...x.email,status:'Draft'}})); this.setState(st=>({approvals:st.approvals.map(p=>p.appId===a.id&&p.kind==='email'&&p.status==='pending'?{...p,status:'rejected'}:p)})); },
+      openForm:()=>{ if(this.addAppr('form',a.id,'Application form ready to open')) this.flash('Form opening sent to the Approval Center'); },
+      newRemForApp:()=>this.setState(st=>({view:'reminders',rf:{...RF0,appId:a.id,kind:s.wsTab==='apply'?'Complete application form':'Follow up with recruiter',email:st.settings.email,tz:st.settings.tz}})),
+      wsRem,wsRemEmpty:!wsRem.length,wsHist:a.history.slice().reverse(),
+      iqW:iqView(a,'Interview preparation'),
+      // profile
+      profSkills:SK.filter(x=>x[2]!=='m').map(x=>({name:x[0]+(x[2]==='p'?' (partial)':''),bg:x[2]==='v'?'var(--oks)':'var(--was)',fg:x[2]==='v'?'var(--ok)':'var(--wa)'})),
+      hasExtra:s.extra.length>0,extraChips:s.extra.map(n=>({name:n,aria:'Remove '+n,remove:()=>this.setState(st=>({extra:st.extra.filter(x=>x!==n)}))})),
+      profSkill:s.profSkill,setProfSkill:ev=>this.setState({profSkill:ev.target.value}),
+      addSkill:ev=>{ ev.preventDefault(); const raw=(this.state.profSkill||'').trim(); if(!raw) return; const hit=SK.find(x=>x[0].toLowerCase()===raw.toLowerCase()||new RegExp(x[1],'i').test(raw)); const name=hit?hit[0]:raw; if(hit&&hit[2]==='v'){ this.setState({profSkill:''}); return this.flash(name+' is already verified in your profile'); } this.setState(st=>({extra:st.extra.includes(name)?st.extra:[...st.extra,name],profSkill:''})); this.flash(name+' added to your profile'+(hit?' — JD matches update everywhere':'')); },
+      // library & emails
+      libRows:apps.reduce((acc,x)=>acc.concat(x.versions.map(q=>({file:fileOf(x,q.n),company:x.company,n:q.n,label:q.label,date:fmtD(q.date),pages:pagesOf(q.c)+' page'+(pagesOf(q.c)>1?'s':''),bg:q.n===x.cur?'var(--acs)':'var(--sf2)',fg:q.n===x.cur?'var(--ac)':'var(--tx)',d:q.date,open:()=>this.openApp(x.id,'resume')}))),[]).sort((p,q)=>q.d.localeCompare(p.d)),
+      emRows:apps.map(x=>{ const st=emailState(x); const ee=x.email||{}; return {company:x.company,title:x.title,state:st,subject:ee.subject||'—',to:ee.remail||'—',sbg:tone(emTone(st))[0],sfg:tone(emTone(st))[1],open:()=>this.openApp(x.id,'email')}; }),
+      // reminders
+      remUp:upcoming.map(remRow),remEmpty:!upcoming.length,remPast:s.reminders.filter(r=>r.status==='Done'||r.date<TODAY).map(remRow),
+      rf:{...f,ph:f.kind+' — '+fa.company},rfApps:apps.map(x=>({lbl:x.company,sel:x.id===f.appId,st:optSt(x.id===f.appId),pick:()=>this.setState(st=>({rf:{...st.rf,appId:x.id}}))})),
+      rfKind:rfSet('kind'),rfTitle:rfSet('title'),rfDate:rfSet('date'),rfTime:rfSet('time'),rfTz:rfSet('tz'),rfRecur:rfSet('recur'),rfEmail:rfSet('email'),rfIncResume:rfSet('incResume'),rfIncEmail:rfSet('incEmail'),
+      rfErr:s.rfErr,rfHasErr:!!s.rfErr,rfSubmit:()=>this.rfSubmit(),
+      pv:{to:f.email,when:'sent '+fmtDW(f.date)+', '+f.time+' '+(TZS[f.tz]||f.tz),subject:'Reminder: '+((f.title||'').trim()||f.kind+' — '+fa.company),lines:pvLines},
+      // interview page
+      iqApps:apps.filter(x=>x.versions.length>1).map(x=>({lbl:x.company,sel:x.id===iqApp.id,st:optSt(x.id===iqApp.id),pick:()=>this.setState({iqApp:x.id})})),
+      iqP:iqView(iqApp,iqApp.company+' · '+iqApp.title),
+      // analytics
+      anaStats:[{label:'Total applications',value:apps.length,sub:submitted+' submitted'},{label:'Resumes generated',value:resumesGen,sub:'across '+apps.length+' jobs'},{label:'Emails sent',value:emSent,sub:emPrep+' prepared'},{label:'Interview conversion',value:pct(interviews,submitted),sub:interviews+' of '+submitted+' submitted'},{label:'Response rate',value:pct(resp,submitted),sub:resp+' of '+submitted+' heard back'},{label:'Pending follow-ups',value:fu,sub:'status + follow-up reminders'}],
+      anaCharts:[{title:'Applications by status',bars:bars(STATUSES.map(st=>[st,apps.filter(x=>x.status===st).length,SCOL[st]]).filter(x=>x[1])),note:'Statuses with no applications are hidden.'},
+        {title:'Applications by job category',bars:bars(Object.entries(cats),'var(--ac)'),note:'Category is inferred from each JD.'},
+        {title:'Resume versions by company',bars:bars(apps.map(x=>[x.company,x.versions.length]),'#12a594'),note:'Includes the original import (v1).'}],
+      // integrations
+      ov:{connected:ovc,notConnected:!ovc,token:s.ov.token,project:s.ov.project,status:ovc?'Connected (simulated)':'Not connected',sbg:tone(ovc?'pass':'neutral')[0],sfg:tone(ovc?'pass':'neutral')[1],steps:ovSteps,appLbl:cur.company+' v'+cur.cur},
+      ovToken:ev=>this.setState(st=>({ov:{...st.ov,token:ev.target.value}})),
+      ovConnect:ev=>{ ev.preventDefault(); if((this.state.ov.token||'').length<6) return this.flash('Paste your Overleaf Git authentication token first'); this.setState(st=>({ov:{...st.ov,connected:true,token:''}})); this.flash('Overleaf connected (simulated). The token is not stored in this prototype.'); },
+      ovProject:ev=>this.setState(st=>({ov:{...st.ov,project:ev.target.value}})),
+      ovPush:()=>{ if(this.addAppr('push',cur.id,'LaTeX ready to push to Overleaf')) this.flash('Push for '+cur.company+' v'+cur.cur+' sent to the Approval Center'); },
+      ovDisconnect:()=>this.setState(st=>({ov:{...st.ov,connected:false}})),intgCards:INTG,
+      // settings
+      setEmail:ev=>{ const val=ev.target.value; this.setState(st=>({settings:{...st.settings,email:val}})); },
+      setTz:ev=>{ const val=ev.target.value; this.setState(st=>({settings:{...st.settings,tz:val},rf:{...st.rf,tz:val}})); },
+      setDigest:ev=>{ const val=ev.target.checked; this.setState(st=>({settings:{...st.settings,digest:val}})); },
+      setDefTpl:ev=>{ const val=ev.target.value; this.setState(st=>({settings:{...st.settings,tpl:val},cr:{...st.cr,tpl:val}})); },
+      exportData:()=>this.flash('Export prepared (simulated): profile, applications, versions and audit log as JSON + .tex'),
+      deleteData:()=>this.flash('In the real app this asks for confirmation, then deletes everything. Nothing was deleted here.'),
+      // approvals
+      apprTabs:[['pending','Pending ('+pend.length+')'],['all','All actions'],['audit','Audit history']].map(([k,l])=>({label:l,sel:s.apprTab===k,go:()=>this.setState({apprTab:k})})),
+      apprShowList:s.apprTab!=='audit',apprShowAudit:s.apprTab==='audit',apprRows,apprEmpty:!apprRows.length,audit:s.audit
+    };
+  }
+}
+</script>
+</body>
+</html>
